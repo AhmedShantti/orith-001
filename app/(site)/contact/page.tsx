@@ -65,16 +65,16 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="page-transition pt-32 pb-28 min-h-screen bg-ivory">
+    <div className="page-transition pt-32 pb-28 min-h-screen bg-noir">
       {/* Header */}
       <div className="max-w-[1500px] mx-auto px-6 lg:px-10 mb-16">
-        <div className="text-center border-b border-obsidian/12 pb-12">
-          <div className="flex justify-center mb-6"><Emblem size={34} className="text-crimson" /></div>
-          <p className="eyebrow text-crimson mb-5">Contact</p>
-          <h1 className="display text-5xl sm:text-6xl lg:text-7xl text-obsidian" style={{ fontWeight: 600 }}>
+        <div className="text-center border-b border-ivory/12 pb-12">
+          <div className="flex justify-center mb-6"><Emblem size={34} className="text-crimson-light" /></div>
+          <p className="eyebrow text-crimson-light mb-5">Contact</p>
+          <h1 className="display text-5xl sm:text-6xl lg:text-7xl text-ivory" style={{ fontWeight: 700 }}>
             {t.contact.title}
           </h1>
-          <p className="accent-serif text-obsidian/55 text-lg mt-4">
+          <p className="accent-serif text-ivory/55 text-lg mt-4">
             {t.contact.subtitle}
           </p>
         </div>
@@ -98,16 +98,16 @@ export default function ContactPage() {
                   href={item.href}
                   target={item.href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className="flex items-center gap-5 p-5 bg-[#FBF8F2] border border-obsidian/12 hover:border-crimson/40 transition-all duration-300 group"
+                  className="flex items-center gap-5 p-5 bg-[#15100F] border border-ivory/12 rounded-xl hover:border-crimson/50 transition-all duration-300 group"
                 >
-                  <div className="w-11 h-11 bg-crimson/8 flex items-center justify-center text-crimson group-hover:bg-crimson group-hover:text-ivory transition-all duration-300 flex-shrink-0">
+                  <div className="w-11 h-11 rounded-full bg-crimson/15 flex items-center justify-center text-crimson-light group-hover:bg-crimson group-hover:text-ivory transition-all duration-300 flex-shrink-0">
                     <Emblem size={18} />
                   </div>
                   <div>
-                    <p className="text-[10px] tracking-[0.3em] uppercase font-body text-obsidian/40 mb-0.5">
+                    <p className="text-[10px] tracking-[0.3em] uppercase font-body text-ivory/40 mb-0.5">
                       {item.label}
                     </p>
-                    <p className="font-body text-sm text-obsidian/80">{item.value}</p>
+                    <p className="font-body text-sm text-ivory/80">{item.value}</p>
                   </div>
                 </a>
               ))}
@@ -115,7 +115,7 @@ export default function ContactPage() {
 
             {/* Social media */}
             <div>
-              <h3 className="text-xs tracking-[0.3em] uppercase font-body text-obsidian/40 mb-5">
+              <h3 className="text-xs tracking-[0.3em] uppercase font-body text-ivory/40 mb-5">
                 {t.contact.followUs}
               </h3>
               <div className="grid grid-cols-2 gap-3">
@@ -137,7 +137,7 @@ export default function ContactPage() {
 
           {/* Right: WhatsApp CTA + quick message */}
           <div>
-            <div className="bg-silk rounded-none p-10 text-white mb-6 relative overflow-hidden">
+            <div className="bg-silk rounded-2xl p-10 text-white mb-6 relative overflow-hidden">
               <span className="section-watermark" style={{ color: "transparent", WebkitTextStroke: "1px rgba(246,242,235,0.05)" }} aria-hidden>ORITH</span>
               <div className="relative z-10">
                 <div className="w-16 h-16 rounded-full bg-[#25D366] flex items-center justify-center mb-6">
@@ -169,17 +169,17 @@ export default function ContactPage() {
             </div>
 
             {/* Working hours card */}
-            <div className="bg-[#FBF8F2] border border-obsidian/12 p-8">
-              <h4 className="display text-2xl text-obsidian mb-6" style={{ fontWeight: 500 }}>
+            <div className="bg-[#15100F] border border-ivory/12 rounded-2xl p-8">
+              <h4 className="display text-2xl text-ivory mb-6" style={{ fontWeight: 500 }}>
                 {t.contact.hours}
               </h4>
               {[
                 { day: "Saturday – Thursday", hours: "10:00 AM – 10:00 PM" },
                 { day: "Friday", hours: "Closed" },
               ].map((row) => (
-                <div key={row.day} className="flex justify-between items-center py-3 border-b border-gold/10 last:border-0">
-                  <span className="text-sm font-body text-obsidian/60">{row.day}</span>
-                  <span className={`text-sm font-body ${row.hours === "Closed" ? "text-rose-deep" : "text-gold"}`}>
+                <div key={row.day} className="flex justify-between items-center py-3 border-b border-ivory/10 last:border-0">
+                  <span className="text-sm font-body text-ivory/60">{row.day}</span>
+                  <span className={`text-sm font-body ${row.hours === "Closed" ? "text-crimson-light" : "text-sand"}`}>
                     {row.hours}
                   </span>
                 </div>

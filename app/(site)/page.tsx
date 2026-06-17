@@ -1,48 +1,42 @@
 import Hero from "@/components/Hero";
-import FeaturedProducts from "@/components/FeaturedProducts";
-import OffersSection from "@/components/OffersSection";
-import ContactSection from "@/components/ContactSection";
-import Manifesto from "@/components/Manifesto";
-import EssenceSection from "@/components/EssenceSection";
+import AboutSection from "@/components/AboutSection";
+import ProductCarousel from "@/components/ProductCarousel";
+import SeasonalOffer from "@/components/SeasonalOffer";
+import FollowBand from "@/components/FollowBand";
+import PlusMarquee from "@/components/PlusMarquee";
+import { products } from "@/data/products";
 
-const MARQUEE = [
-  "Extrait de Parfum",
-  "Maison de Parfum",
-  "Est. 1995",
-  "Timeless by Design",
-  "Defined by Essence",
-  "Vaporisateur Natural Spray",
-];
+// Two curated rows for the homepage bands (full catalog lives on /products).
+const MOST_LOVED = products.slice(0, 6);
+const DAILY = products.slice(6, 12);
 
 export default function HomePage() {
   return (
-    <div className="page-transition">
+    <div className="page-transition bg-noir-flat">
       <Hero />
 
-      {/* Crimson word-marquee band */}
-      <div className="bg-crimson text-ivory py-4 word-marquee">
-        <div className="word-marquee-track">
-          {Array(3)
-            .fill([...MARQUEE, ...MARQUEE])
-            .flat()
-            .map((item, i) => (
-              <span key={i} className="inline-flex items-center gap-10 eyebrow text-[10px] text-ivory/85">
-                {item}
-                <span className="text-ivory/50">✳</span>
-              </span>
-            ))}
-        </div>
-      </div>
+      {/* '+' marquee strip */}
+      <PlusMarquee />
 
-      <FeaturedProducts />
+      <AboutSection />
 
-      <Manifesto />
+      <ProductCarousel
+        title="MOST LOVED SCENTS"
+        titleAr="الأكثر حبًّا"
+        items={MOST_LOVED}
+        className="bg-noir-flat"
+      />
 
-      <EssenceSection />
+      <ProductCarousel
+        title="SCENT FOR DAILY LIFE"
+        titleAr="عطر للحياة اليومية"
+        items={DAILY}
+        className="bg-noir-warm"
+      />
 
-      <OffersSection />
+      <SeasonalOffer />
 
-      <ContactSection />
+      <FollowBand />
     </div>
   );
 }

@@ -35,17 +35,16 @@ export default function Navbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-  // Over the dark hero (home, not scrolled) → light chrome. Otherwise dark.
-  const onHero = pathname === "/" && !scrolled;
-  const fg = onHero ? "text-ivory" : "text-obsidian";
-  const fgDim = onHero ? "text-ivory/65" : "text-obsidian/60";
+  // Whole site is dark now → chrome is always ivory; scrolling adds a tinted bar.
+  const fg = "text-ivory";
+  const fgDim = "text-ivory/60";
 
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-ivory/92 navbar-blur border-b border-obsidian/10"
+            ? "bg-obsidian/85 navbar-blur border-b border-ivory/10"
             : "bg-transparent"
         }`}
       >
@@ -53,7 +52,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
-              <Emblem size={26} className={`${onHero ? "text-ivory" : "text-crimson"} transition-colors duration-500 flex-shrink-0`} />
+              <Emblem size={26} className="text-crimson-light transition-colors duration-500 flex-shrink-0" />
               <span className="flex flex-col items-start leading-none">
                 <span
                   className={`display text-xl sm:text-2xl tracking-[0.28em] ${fg} transition-colors duration-500`}
@@ -72,8 +71,8 @@ export default function Navbar() {
               {links.map((link) => {
                 const active = isActive(link.href);
                 const linkColor = active
-                  ? onHero ? "text-ivory" : "text-crimson"
-                  : onHero ? "text-ivory/65 hover:text-ivory" : "text-obsidian/60 hover:text-crimson";
+                  ? "text-crimson-light"
+                  : "text-ivory/65 hover:text-ivory";
                 return (
                   <Link
                     key={link.href}
@@ -82,7 +81,7 @@ export default function Navbar() {
                   >
                     {link.label}
                     <span
-                      className={`absolute -bottom-2 left-0 h-px ${onHero ? "bg-ivory" : "bg-crimson"} transition-all duration-300 ${
+                      className={`absolute -bottom-2 left-0 h-px bg-crimson-light transition-all duration-300 ${
                         active ? "w-full" : "w-0 group-hover:w-full"
                       }`}
                     />
@@ -95,16 +94,12 @@ export default function Navbar() {
             <div className="flex items-center gap-5">
               <button
                 onClick={() => setLang(lang === "en" ? "ar" : "en")}
-                className={`hidden md:inline-flex eyebrow text-[10px] px-3 py-2 border transition-all duration-300 ${
-                  onHero
-                    ? "border-ivory/30 text-ivory hover:bg-ivory hover:text-obsidian"
-                    : "border-obsidian/25 text-obsidian hover:bg-crimson hover:border-crimson hover:text-ivory"
-                }`}
+                className="hidden md:inline-flex eyebrow text-[10px] px-3 py-2 rounded-full border border-ivory/30 text-ivory hover:bg-crimson hover:border-crimson transition-all duration-300"
               >
                 {lang === "en" ? "عربي" : "EN"}
               </button>
 
-              <Link href="/cart" className={`relative flex items-center justify-center w-9 h-9 ${fg} transition-colors duration-500 hover:text-crimson`}>
+              <Link href="/cart" className={`relative flex items-center justify-center w-9 h-9 ${fg} transition-colors duration-500 hover:text-crimson-light`}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3">
                   <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
                   <line x1="3" y1="6" x2="21" y2="6" />
@@ -122,9 +117,9 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(true)}
                 aria-label="Open menu"
               >
-                <span className={`w-6 h-px ${onHero ? "bg-ivory" : "bg-obsidian"} transition-colors`} />
-                <span className={`w-6 h-px ${onHero ? "bg-ivory" : "bg-obsidian"} transition-colors`} />
-                <span className={`w-4 h-px ${onHero ? "bg-ivory" : "bg-obsidian"} transition-colors`} />
+                <span className="w-6 h-px bg-ivory transition-colors" />
+                <span className="w-6 h-px bg-ivory transition-colors" />
+                <span className="w-4 h-px bg-ivory transition-colors" />
               </button>
             </div>
           </div>
@@ -134,17 +129,17 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {menuOpen && (
         <div className="fixed inset-0 z-50 mobile-overlay md:hidden">
-          <div className="absolute inset-0 bg-obsidian/50" onClick={() => setMenuOpen(false)} />
+          <div className="absolute inset-0 bg-black/70" onClick={() => setMenuOpen(false)} />
           <div
-            className={`absolute top-0 bottom-0 w-[84vw] max-w-sm bg-ivory flex flex-col ${dir === "rtl" ? "right-0" : "left-0"}`}
+            className={`absolute top-0 bottom-0 w-[84vw] max-w-sm bg-noir-warm border-ivory/10 flex flex-col ${dir === "rtl" ? "right-0 border-l" : "left-0 border-r"}`}
             style={{ animation: "slideDown 0.4s ease" }}
           >
-            <div className="flex items-center justify-between px-6 py-6 border-b border-obsidian/10">
+            <div className="flex items-center justify-between px-6 py-6 border-b border-ivory/10">
               <span className="flex items-center gap-3">
-                <Emblem size={22} className="text-crimson" />
-                <span className="display text-2xl tracking-[0.22em] text-obsidian" style={{ fontWeight: 600 }}>ORITH</span>
+                <Emblem size={22} className="text-crimson-light" />
+                <span className="display text-2xl tracking-[0.22em] text-ivory" style={{ fontWeight: 600 }}>ORITH</span>
               </span>
-              <button onClick={() => setMenuOpen(false)} className="text-obsidian/60 hover:text-crimson">
+              <button onClick={() => setMenuOpen(false)} className="text-ivory/60 hover:text-crimson-light">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
@@ -157,8 +152,8 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`display text-2xl py-4 border-b border-obsidian/8 transition-colors ${
-                    isActive(link.href) ? "text-crimson" : "text-obsidian hover:text-crimson"
+                  className={`display text-2xl py-4 border-b border-ivory/8 transition-colors ${
+                    isActive(link.href) ? "text-crimson-light" : "text-ivory hover:text-crimson-light"
                   }`}
                   style={{ fontWeight: 500 }}
                 >
@@ -168,7 +163,7 @@ export default function Navbar() {
               <Link
                 href="/cart"
                 onClick={() => setMenuOpen(false)}
-                className="display text-2xl py-4 border-b border-obsidian/8 text-obsidian hover:text-crimson flex items-center gap-3"
+                className="display text-2xl py-4 border-b border-ivory/8 text-ivory hover:text-crimson-light flex items-center gap-3"
                 style={{ fontWeight: 500 }}
               >
                 {t.nav.cart}
@@ -178,10 +173,10 @@ export default function Navbar() {
               </Link>
             </nav>
 
-            <div className="px-6 py-6 border-t border-obsidian/10">
+            <div className="px-6 py-6 border-t border-ivory/10">
               <button
                 onClick={() => { setLang(lang === "en" ? "ar" : "en"); setMenuOpen(false); }}
-                className="btn-ghost text-obsidian w-full"
+                className="btn-pill-ghost w-full"
               >
                 {lang === "en" ? "العربية" : "English"}
               </button>
