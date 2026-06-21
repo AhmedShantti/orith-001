@@ -1,4 +1,4 @@
-import Hero from "@/components/Hero";
+import ScentHero from "@/components/ScentHero";
 import AboutSection from "@/components/AboutSection";
 import ProductCarousel from "@/components/ProductCarousel";
 import SeasonalOffer from "@/components/SeasonalOffer";
@@ -13,7 +13,7 @@ const DAILY = products.slice(6, 12);
 export default function HomePage() {
   return (
     <div className="page-transition bg-noir-flat">
-      <Hero />
+      <ScentHero />
 
       {/* '+' marquee strip */}
       <PlusMarquee />

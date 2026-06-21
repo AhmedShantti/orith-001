@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 300" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="llLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9CAa80"/>
+      <stop offset="1" stop-color="#5E7350"/>
+    </linearGradient>
+  </defs>
+  <path d="M70 300 C70 240 70 200 70 150" stroke="#62764F" stroke-width="2.8" stroke-linecap="round"/>
+  <g fill="url(#llLeaf)" opacity="0.95">
+    <path d="M70 250 C40 240 22 214 30 196 C54 198 70 222 70 250 Z"/>
+    <path d="M70 250 C100 240 118 214 110 196 C86 198 70 222 70 250 Z"/>
+    <path d="M70 208 C42 198 26 172 34 154 C58 156 70 180 70 208 Z"/>
+    <path d="M70 208 C98 198 114 172 106 154 C82 156 70 180 70 208 Z"/>
+    <path d="M70 168 C48 160 35 138 42 122 C62 124 70 144 70 168 Z"/>
+    <path d="M70 168 C92 160 105 138 98 122 C78 124 70 144 70 168 Z"/>
+    <path d="M70 132 C54 126 44 108 50 94 C66 96 70 112 70 132 Z"/>
+    <path d="M70 132 C86 126 96 108 90 94 C74 96 70 112 70 132 Z"/>
+  </g>
+</svg>

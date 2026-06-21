@@ -9,6 +9,9 @@ export interface Product {
   image: string;
   sizes: string[];
   category: string;
+  /** Optional scent family that drives the animated hero's visual theme.
+   *  One of the keys in data/scentThemes.ts. Falls back to `category` mapping. */
+  scent?: import("@/data/scentThemes").ScentKey;
   badge?: "bestseller" | "new" | "limited" | "offer";
   notes?: {
     top: string[];

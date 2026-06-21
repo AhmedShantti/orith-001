@@ -51,7 +51,7 @@ export default function SeasonalOffer() {
             href={`/products/${product.id}`}
             className="bottle-glow relative w-[200px] h-[300px] sm:w-[260px] sm:h-[380px] flex items-center justify-center group"
           >
-            <span className="absolute top-2 z-20 eyebrow text-[10px] px-3 py-1.5 rounded-full bg-crimson text-ivory">
+            <span className="absolute -top-6 z-20 eyebrow text-[10px] px-3 py-1.5 rounded-full bg-crimson text-ivory">
               −{offer.discountPercent}%
             </span>
             <Image
