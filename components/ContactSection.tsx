@@ -4,17 +4,23 @@ import { useLang } from "@/context/LanguageContext";
 import Emblem from "./Emblem";
 import Reveal from "./Reveal";
 
-const WHATSAPP = "+201000000000";
-const PHONE = "+20 100 000 0000";
-const EMAIL = "hello@orith.com";
+const WHATSAPP = "+201068327193";
+const PHONE = "+20 106 832 7193";
+const EMAIL = "Orithbrand@gmail.com";
+const INSTAGRAM = "https://www.instagram.com/orith.eygpt?utm_source=qr";
+const FACEBOOK = "https://www.facebook.com/share/1atdvf3hpf/?mibextid=wwXIfr";
+const TIKTOK = "https://www.tiktok.com/@orith.eygpt?_r=1&_t=ZS-97E7b9ufS7Q";
 
 export default function ContactSection() {
   const { t } = useLang();
 
   const rows = [
-    { label: t.contact.phone, value: PHONE, href: `tel:${PHONE}` },
+    { label: t.contact.phone, value: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}` },
     { label: t.contact.whatsapp, value: WHATSAPP, href: `https://wa.me/${WHATSAPP.replace("+", "")}` },
     { label: t.contact.email, value: EMAIL, href: `mailto:${EMAIL}` },
+    { label: t.contact.instagram, value: "@orith.eygpt", href: INSTAGRAM },
+    { label: t.contact.facebook, value: "ORITH", href: FACEBOOK },
+    { label: t.contact.tiktok, value: "@orith.eygpt", href: TIKTOK },
     { label: t.contact.address, value: t.contact.addressValue, href: "#" },
     { label: t.contact.hours, value: t.contact.hoursValue, href: "#" },
   ];
@@ -45,17 +51,6 @@ export default function ContactSection() {
               <span className="font-body text-sm sm:text-base text-obsidian/80 tracking-wide text-right">{r.value}</span>
             </a>
           ))}
-        </Reveal>
-
-        <Reveal className="text-center mt-14">
-          <a
-            href={`https://wa.me/${WHATSAPP.replace("+", "")}?text=${encodeURIComponent("Hello! I'm interested in your fragrances.")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-crimson"
-          >
-            {t.cart.orderWhatsApp}
-          </a>
         </Reveal>
       </div>
     </section>

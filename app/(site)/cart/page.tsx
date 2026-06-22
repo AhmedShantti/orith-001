@@ -6,26 +6,9 @@ import { useCart } from "@/context/CartContext";
 import CartItem from "@/components/CartItem";
 import Emblem from "@/components/Emblem";
 
-const WHATSAPP_NUMBER = "201000000000";
-
 export default function CartPage() {
   const { t, lang } = useLang();
-  const { items, totalPrice, clearCart } = useCart();
-
-  const buildWhatsAppMessage = () => {
-    let msg = t.cart.orderMessage;
-    items.forEach((item) => {
-      const name = lang === "ar" ? item.product.nameAr : item.product.nameEn;
-      msg += `• ${name} (${item.selectedSize}) x${item.quantity} = ${(item.product.price * item.quantity).toLocaleString()} ${t.details.inEgp}\n`;
-    });
-    msg += `\n${t.cart.total}: ${totalPrice.toLocaleString()} ${t.details.inEgp}`;
-    return encodeURIComponent(msg);
-  };
-
-  const handleWhatsAppOrder = () => {
-    const message = buildWhatsAppMessage();
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
-  };
+  const { items, totalPrice } = useCart();
 
   if (items.length === 0) {
     return (
@@ -128,17 +111,14 @@ export default function CartPage() {
                 </span>
               </div>
 
-              {/* WhatsApp order button */}
-              <button onClick={handleWhatsAppOrder} className="btn-pill w-full">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
-                </svg>
-                {t.cart.orderWhatsApp}
-              </button>
+              {/* Checkout button */}
+              <Link href="/checkout" className="btn-pill w-full flex justify-center text-center">
+                Proceed to Checkout
+              </Link>
 
               {/* Continue shopping */}
-              <Link href="/products" className="btn-pill-ghost w-full mt-3">
-                ← Continue Shopping
+              <Link href="/products" className="btn-pill-ghost w-full mt-3 flex justify-center text-center">
+                Continue Shopping
               </Link>
             </div>
           </div>

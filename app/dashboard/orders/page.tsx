@@ -9,6 +9,8 @@ import { SalesIcon, ReceiptIcon, UnitsIcon, ChartIcon, TrashIcon } from "../icon
 interface Order {
   id: string;
   customerName: string;
+  customerEmail?: string;
+  customerPhone?: string;
   productId: string;
   productName: string;
   quantity: number;
@@ -338,6 +340,11 @@ export default function OrdersPage() {
                     <p className="font-body text-sm text-obsidian">
                       {o.customerName}
                     </p>
+                    {(o.customerPhone || o.customerEmail) && (
+                      <p className="font-body text-[10px] text-obsidian/45 mt-0.5">
+                        {[o.customerPhone, o.customerEmail].filter(Boolean).join(" · ")}
+                      </p>
+                    )}
                     <p className="font-body text-[10px] text-obsidian/35 mt-0.5">
                       {o.createdAt.slice(0, 10)}
                     </p>

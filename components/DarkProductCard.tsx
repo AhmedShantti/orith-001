@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Product } from "@/types";
 import { useLang } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
+import { ingredientsForProduct } from "@/data/ingredients";
+import Emblem from "@/components/Emblem";
 
 /**
  * ZORVYN-style dark product tile — warm-lit image on top, then name,
@@ -16,6 +18,7 @@ export default function DarkProductCard({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
 
   const name = lang === "ar" ? product.nameAr : product.nameEn;
+  const ingredients = ingredientsForProduct(product);
 
   const badgeLabels: Record<string, string> = {
     bestseller: t.badges.bestseller,
@@ -65,6 +68,38 @@ export default function DarkProductCard({ product }: { product: Product }) {
             {name}
           </h3>
         </Link>
+
+        {/* Ingredients */}
+        {ingredients.length > 0 && (
+          <div className="flex justify-between gap-1 mt-4">
+            {ingredients.map((ing) => (
+              <div key={ing.key} className="flex flex-col items-center gap-1.5 flex-1 min-w-0">
+                <div
+                  className="relative w-9 h-9 rounded-full border border-ivory/10 overflow-hidden flex items-center justify-center"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at 50% 40%, rgba(178,58,68,0.20) 0%, transparent 65%), #15100F",
+                  }}
+                >
+                  {ing.src ? (
+                    <Image
+                      src={ing.src}
+                      alt={lang === "ar" ? ing.labelAr : ing.labelEn}
+                      fill
+                      sizes="36px"
+                      className="object-contain p-1"
+                    />
+                  ) : (
+                    <Emblem size={14} className="text-crimson-light/55" />
+                  )}
+                </div>
+                <span className="text-[8px] font-body text-ivory/50 text-center tracking-wide truncate w-full">
+                  {lang === "ar" ? ing.labelAr : ing.labelEn}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="mt-auto pt-5 flex items-center justify-between gap-3">
           <button

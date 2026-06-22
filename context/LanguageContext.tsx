@@ -92,6 +92,7 @@ interface Translations {
     fragrance: string;
     back: string;
     inEgp: string;
+    ingredients: string;
   };
 }
 
@@ -160,8 +161,8 @@ const translations: Record<Language, Translations> = {
       address: "Address",
       addressValue: "Cairo, Egypt",
       followUs: "Follow Us",
-      hours: "Working Hours",
-      hoursValue: "Sat – Thu: 10am – 10pm",
+      hours: "Availability",
+      hoursValue: "Available 24/7",
     },
     footer: {
       rights: "All rights reserved.",
@@ -179,6 +180,7 @@ const translations: Record<Language, Translations> = {
       fragrance: "Fragrance Notes",
       back: "Back",
       inEgp: "EGP",
+      ingredients: "Ingredients",
     },
   },
   ar: {
@@ -245,8 +247,8 @@ const translations: Record<Language, Translations> = {
       address: "العنوان",
       addressValue: "القاهرة، مصر",
       followUs: "تابعنا",
-      hours: "ساعات العمل",
-      hoursValue: "السبت – الخميس: ١٠ص – ١٠م",
+      hours: "التوفر",
+      hoursValue: "متاح ٢٤/٧",
     },
     footer: {
       rights: "جميع الحقوق محفوظة.",
@@ -264,6 +266,7 @@ const translations: Record<Language, Translations> = {
       fragrance: "نوتات العطر",
       back: "رجوع",
       inEgp: "جنيه",
+      ingredients: "المكونات",
     },
   },
 };

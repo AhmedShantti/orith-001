@@ -153,9 +153,11 @@ export default function ProductDetailsPage() {
             <div className="w-full h-px bg-gradient-to-r from-crimson/40 to-transparent mb-8" />
 
             {/* Description */}
-            <p className="font-body text-ivory/65 leading-relaxed text-base mb-10">
-              {desc}
-            </p>
+            {desc && (
+              <p className="font-body text-ivory/65 leading-relaxed text-base mb-10">
+                {desc}
+              </p>
+            )}
 
             {/* Size selector */}
             <div className="mb-8">

@@ -7,7 +7,8 @@ import { products } from "@/data/products";
 import Reveal from "./Reveal";
 
 // Spotlight the signature flacon on a dramatic crimson field (ZORVYN "About" shot).
-const SIGNATURE = products.find((p) => p.id === "28") ?? products[0];
+// Cleo — a deep crimson + gold flacon that matches the brand palette.
+const SIGNATURE = products.find((p) => p.id === "17") ?? products[0];
 
 export default function AboutSection() {
   const { lang } = useLang();
@@ -59,9 +60,9 @@ export default function AboutSection() {
               alt={name}
               fill
               sizes="(max-width: 1024px) 90vw, 45vw"
-              className="object-contain p-14 relative z-10 drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)]"
+              className="object-contain pt-8 pb-20 px-14 relative z-10 drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)]"
             />
-            <span className="absolute bottom-6 start-6 z-10 product-name text-xl text-ivory" lang={lang}>
+            <span className="absolute bottom-12 start-14 z-10 product-name text-xl text-ivory" lang={lang}>
               {name}
             </span>
           </div>

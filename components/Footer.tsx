@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useLang } from "@/context/LanguageContext";
 import Emblem from "./Emblem";
 
-const WHATSAPP = "+201000000000";
-const PHONE = "+20 100 000 0000";
-const EMAIL = "hello@orith.com";
-const INSTAGRAM = "https://instagram.com/orith";
-const FACEBOOK = "https://facebook.com/orith";
-const TIKTOK = "https://tiktok.com/@orith";
+const WHATSAPP = "+201068327193";
+const PHONE = "+20 106 832 7193";
+const EMAIL = "Orithbrand@gmail.com";
+const INSTAGRAM = "https://www.instagram.com/orith.eygpt?utm_source=qr";
+const FACEBOOK = "https://www.facebook.com/share/1atdvf3hpf/?mibextid=wwXIfr";
+const TIKTOK = "https://www.tiktok.com/@orith.eygpt?_r=1&_t=ZS-97E7b9ufS7Q";
 
 const SOCIALS = [
   { href: FACEBOOK, label: "FACEBOOK" },
@@ -19,7 +19,7 @@ const SOCIALS = [
 ];
 
 export default function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   return (
     <footer className="bg-noir-flat text-ivory relative overflow-hidden">
@@ -87,9 +87,10 @@ export default function Footer() {
           <div>
             <h4 className="eyebrow text-ivory/40 mb-7">{t.contact.title}</h4>
             <ul className="flex flex-col gap-4 font-body text-sm text-ivory/55">
-              <li>{PHONE}</li>
+              <li><a href={`tel:${PHONE.replace(/\s/g, "")}`} className="hover:text-crimson-light transition-colors">{PHONE}</a></li>
               <li><a href={`mailto:${EMAIL}`} className="hover:text-crimson-light transition-colors">{EMAIL}</a></li>
               <li>{t.contact.addressValue}</li>
+              <li className="text-crimson-light/80">{lang === "ar" ? "متاح ٢٤/٧" : "Available 24/7"}</li>
             </ul>
           </div>
 

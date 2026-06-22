@@ -6,6 +6,8 @@ import { getAllProducts } from "@/lib/productStore";
 export interface Order {
   id: string;
   customerName: string;
+  customerEmail?: string;
+  customerPhone?: string;
   productId: string;
   productName: string;
   quantity: number;
@@ -65,6 +67,8 @@ export async function POST(request: Request) {
   }
 
   const customerName = String(body.customerName ?? "").trim();
+  const customerEmail = String(body.customerEmail ?? "").trim();
+  const customerPhone = String(body.customerPhone ?? "").trim();
   const productId = String(body.productId ?? "").trim();
   const quantity = Math.max(1, Math.floor(Number(body.quantity) || 1));
   const status = String(body.status ?? "pending") as Order["status"];
@@ -93,6 +97,8 @@ export async function POST(request: Request) {
       .toString(36)
       .padStart(3, "0")}`,
     customerName,
+    customerEmail: customerEmail || undefined,
+    customerPhone: customerPhone || undefined,
     productId: product.id,
     productName: product.nameEn,
     quantity,
