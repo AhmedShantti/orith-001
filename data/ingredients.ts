@@ -1,4 +1,5 @@
 import type { Product } from "@/types";
+import { productNotes } from "@/data/productNotes";
 
 /**
  * Ingredient → photo map. Clean (watermark-free) photos live in
@@ -150,6 +151,18 @@ const DEFAULT_SET = ["rose", "amber", "musk", "vanilla"];
 
 /** Resolve the list of ingredients to show for a product (up to 5). */
 export function ingredientsForProduct(product: Product): Ingredient[] {
+  // 0. Real photographed notes for this perfume (from its supplied photo set).
+  //    Each photo is the actual ingredient, so we show it directly.
+  const photographed = productNotes[product.id];
+  if (photographed && photographed.length > 0) {
+    return photographed.slice(0, 5).map((n) => ({
+      key: n.src,
+      src: n.src,
+      labelEn: n.labelEn,
+      labelAr: n.labelAr,
+    }));
+  }
+
   // 1. Exact list from the scent sheet.
   const exact = PRODUCT_INGREDIENTS[product.id];
   if (exact) {

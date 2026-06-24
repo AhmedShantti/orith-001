@@ -1,0 +1,103 @@
+import type { NoteImage } from "@/types";
+
+// Real fragrance-note ingredient photos per product id. The photos live under
+// public/products/notes/<id>/note-N.webp and were matched, in order, to each
+// perfume's notes from the supplied photo sets (the folder name is the bottle).
+// These replace the generic shared placeholders in data/ingredients.ts.
+
+// English note label (as identified from the photo) -> Arabic.
+const AR: Record<string, string> = {
+  "Green Leaves": "أوراق خضراء",
+  "Oud Wood": "عود",
+  "Agarwood": "عود",
+  "White Musk": "مسك أبيض",
+  "Musk": "مسك",
+  "Amber": "عنبر",
+  "White Amber": "عنبر أبيض",
+  "Saffron": "زعفران",
+  "Dates": "تمر",
+  "Vetiver": "فيتيفر",
+  "Jasmine": "ياسمين",
+  "Caramel": "كراميل",
+  "Sandalwood": "صندل",
+  "Cedarwood": "خشب الأرز",
+  "Pear": "كمثرى",
+  "Lavender": "خزامى",
+  "Lemon": "ليمون",
+  "Lime": "لايم",
+  "Lemon & Lime": "ليمون ولايم",
+  "Orange": "برتقال",
+  "Orange Blossom": "زهر البرتقال",
+  "Tonka Bean": "حبة التونكا",
+  "Vanilla": "فانيليا",
+  "Aromatic Herbs": "أعشاب عطرية",
+  "Strawberry": "فراولة",
+  "Red Berries": "توت أحمر",
+  "Mixed Fruits": "فواكه مشكلة",
+  "Cream": "كريمة",
+  "Milk": "حليب",
+  "Marshmallow": "مارشميلو",
+  "Bergamot": "برغموت",
+  "Pink Rose": "ورد وردي",
+  "White Rose": "ورد أبيض",
+  "Red Rose": "ورد أحمر",
+  "White Flowers": "زهور بيضاء",
+  "Freesia": "فريزيا",
+  "Tuberose": "توبيروز",
+  "Cherry Blossom": "زهر الكرز",
+  "Spices": "توابل",
+  "Cinnamon": "قرفة",
+  "Cardamom": "هيل",
+  "Ginger": "زنجبيل",
+  "Black Currant": "كشمش أسود",
+  "Pistachio": "فستق",
+  "Honey": "عسل",
+  "Mint": "نعناع",
+  "Frankincense": "لبان",
+  "Citrus": "حمضيات",
+  "Aquatic": "نوتات مائية",
+  "Sea Salt": "ملح البحر",
+  "Leather": "جلد",
+};
+
+const raw: Record<string, string[]> = {
+  "1": ["Green Leaves", "Oud Wood", "White Musk", "Amber"],
+  "2": ["Saffron", "Dates", "Amber", "Vetiver"],
+  "3": ["Jasmine", "Caramel", "Sandalwood", "Vetiver", "Pear", "Lavender"],
+  "4": ["Lavender", "Lemon", "Lime", "Jasmine", "Orange Blossom", "Tonka Bean", "Vetiver"],
+  "6": ["Oud Wood", "Sandalwood", "Vanilla", "Cedarwood", "Aromatic Herbs"],
+  "7": ["Vanilla", "White Musk", "Strawberry", "Red Berries", "Lemon", "Orange Blossom", "Cream", "Marshmallow"],
+  "8": ["Bergamot", "Pink Rose", "Caramel", "Oud Wood", "Vanilla"],
+  "9": ["Agarwood", "Spices", "Amber", "White Musk"],
+  "11": ["Oud Wood", "Amber", "White Musk", "Spices", "Tonka Bean"],
+  "12": ["Orange", "Aquatic", "Aromatic Herbs", "Agarwood", "White Musk"],
+  "13": ["Pistachio", "Cherry Blossom", "Honey", "Orange Blossom", "Milk", "Vanilla"],
+  "14": ["Black Currant", "Ginger", "Orange Blossom", "Jasmine", "Milk", "Tuberose", "Cedarwood", "White Musk", "Vanilla"],
+  "15": ["White Amber", "Oud Wood", "Amber", "Citrus", "Spices"],
+  "16": ["Lemon & Lime", "Lavender", "Aquatic", "White Musk", "Amber", "Sandalwood"],
+  "17": ["White Flowers", "Pink Rose", "White Musk", "Vanilla", "Amber"],
+  "18": ["Mint", "Frankincense", "Tonka Bean", "Oud Wood", "Musk", "White Musk"],
+  "19": ["Oud Wood", "Agarwood", "Amber", "Musk", "Cinnamon"],
+  "20": ["White Rose", "Pink Rose", "Musk", "Vanilla", "Sandalwood"],
+  "21": ["Sea Salt", "Leather", "Agarwood", "Cinnamon", "Amber"],
+  "22": ["Vanilla", "Musk", "Amber", "Sandalwood"],
+  "23": ["White Rose", "Mixed Fruits", "White Musk", "Vanilla", "Sandalwood"],
+  "24": ["White Musk", "Freesia", "Sandalwood", "Amber"],
+  "25": ["Citrus", "White Flowers", "White Musk", "Sandalwood", "Amber"],
+  "26": ["Agarwood", "Spices", "Oud Wood", "Amber", "White Musk"],
+  "27": ["Oud Wood", "Vanilla", "Musk", "Amber", "Sandalwood"],
+  "28": ["Red Berries", "Red Rose", "Vanilla", "Amber", "Musk"],
+  "29": ["Red Berries", "Pink Rose", "Vanilla", "Musk", "Amber"],
+  "30": ["Oud Wood", "Musk", "Amber", "Cardamom"],
+};
+
+export const productNotes: Record<string, NoteImage[]> = Object.fromEntries(
+  Object.entries(raw).map(([id, labels]) => [
+    id,
+    labels.map((label, i) => ({
+      src: `/products/notes/${id}/note-${i + 1}.webp`,
+      labelEn: label,
+      labelAr: AR[label] ?? label,
+    })),
+  ])
+);

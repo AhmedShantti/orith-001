@@ -1,3 +1,10 @@
+/** A single fragrance note illustrated by a real ingredient photo. */
+export interface NoteImage {
+  src: string;
+  labelEn: string;
+  labelAr: string;
+}
+
 export interface Product {
   id: string;
   nameEn: string;
@@ -18,6 +25,8 @@ export interface Product {
     heart: string[];
     base: string[];
   };
+  /** Ingredient photos illustrating the fragrance notes (see data/productNotes.ts). */
+  noteImages?: NoteImage[];
 }
 
 export interface CartItem {

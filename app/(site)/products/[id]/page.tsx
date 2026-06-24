@@ -192,8 +192,40 @@ export default function ProductDetailsPage() {
               {t.nav.cart} →
             </Link>
 
-            {/* Fragrance notes */}
-            {product.notes && (
+            {/* Fragrance notes — illustrated by ingredient photos */}
+            {product.noteImages && product.noteImages.length > 0 ? (
+              <div className="mt-12">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="gold-line" />
+                  <h3 className="text-xs tracking-[0.4em] uppercase font-body text-crimson-light">
+                    {t.details.fragrance}
+                  </h3>
+                  <div className="gold-line" />
+                </div>
+
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                  {product.noteImages.map((note) => (
+                    <div
+                      key={note.src}
+                      className="group/note bg-[#15100F] border border-ivory/10 rounded-xl p-3 text-center transition-colors hover:border-crimson/40"
+                    >
+                      <div className="relative aspect-square mb-2">
+                        <Image
+                          src={note.src}
+                          alt={lang === "ar" ? note.labelAr : note.labelEn}
+                          fill
+                          sizes="(max-width: 640px) 30vw, 120px"
+                          className="object-contain transition-transform duration-300 group-hover/note:scale-105"
+                        />
+                      </div>
+                      <p className="text-[11px] font-body text-ivory/70 leading-tight">
+                        {lang === "ar" ? note.labelAr : note.labelEn}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : product.notes ? (
               <div className="mt-12">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="gold-line" />
@@ -228,7 +260,7 @@ export default function ProductDetailsPage() {
                   ))}
                 </div>
               </div>
-            )}
+            ) : null}
           </div>
         </div>
 
