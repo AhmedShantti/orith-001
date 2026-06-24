@@ -1,11 +1,10 @@
 import type { NoteImage } from "@/types";
 
 // Real fragrance-note ingredient photos per product id. The photos live under
-// public/products/notes/<id>/note-N.webp and were matched, in order, to each
-// perfume's notes from the supplied photo sets (the folder name is the bottle).
-// These replace the generic shared placeholders in data/ingredients.ts.
+// public/products/notes/<id>/note-N.webp. Every label below was verified by eye
+// against its photo so the displayed name matches what the image actually shows.
 
-// English note label (as identified from the photo) -> Arabic.
+// English note label -> Arabic.
 const AR: Record<string, string> = {
   "Green Leaves": "أوراق خضراء",
   "Oud Wood": "عود",
@@ -41,6 +40,7 @@ const AR: Record<string, string> = {
   "Pink Rose": "ورد وردي",
   "White Rose": "ورد أبيض",
   "Red Rose": "ورد أحمر",
+  "Soft Florals": "زهور ناعمة",
   "White Flowers": "زهور بيضاء",
   "Freesia": "فريزيا",
   "Tuberose": "توبيروز",
@@ -68,27 +68,27 @@ const raw: Record<string, string[]> = {
   "6": ["Oud Wood", "Sandalwood", "Vanilla", "Cedarwood", "Aromatic Herbs"],
   "7": ["Vanilla", "White Musk", "Strawberry", "Red Berries", "Lemon", "Orange Blossom", "Cream", "Marshmallow"],
   "8": ["Bergamot", "Pink Rose", "Caramel", "Oud Wood", "Vanilla"],
-  "9": ["Agarwood", "Spices", "Amber", "White Musk"],
+  "9": ["Oud Wood", "Spices", "Amber", "White Musk"],
   "11": ["Oud Wood", "Amber", "White Musk", "Spices", "Tonka Bean"],
-  "12": ["Orange", "Aquatic", "Aromatic Herbs", "Agarwood", "White Musk"],
+  "12": ["Orange", "Aquatic", "Aromatic Herbs", "Oud Wood", "Musk"],
   "13": ["Pistachio", "Cherry Blossom", "Honey", "Orange Blossom", "Milk", "Vanilla"],
   "14": ["Black Currant", "Ginger", "Orange Blossom", "Jasmine", "Milk", "Tuberose", "Cedarwood", "White Musk", "Vanilla"],
-  "15": ["White Amber", "Oud Wood", "Amber", "Citrus", "Spices"],
+  "15": ["White Musk", "Oud Wood", "Amber", "Citrus", "Spices"],
   "16": ["Lemon & Lime", "Lavender", "Aquatic", "White Musk", "Amber", "Sandalwood"],
-  "17": ["White Flowers", "Pink Rose", "White Musk", "Vanilla", "Amber"],
-  "18": ["Mint", "Frankincense", "Tonka Bean", "Oud Wood", "Musk", "White Musk"],
-  "19": ["Oud Wood", "Agarwood", "Amber", "Musk", "Cinnamon"],
-  "20": ["White Rose", "Pink Rose", "Musk", "Vanilla", "Sandalwood"],
-  "21": ["Sea Salt", "Leather", "Agarwood", "Cinnamon", "Amber"],
+  "17": ["Soft Florals", "Pink Rose", "White Musk", "Vanilla", "Amber"],
+  "18": ["Lavender", "Mint", "Frankincense", "Tonka Bean", "Oud Wood", "Musk"],
+  "19": ["Oud Wood", "Sandalwood", "Amber", "White Musk", "Spices"],
+  "20": ["Soft Florals", "Pink Rose", "White Musk", "Vanilla", "Sandalwood"],
+  "21": ["Sea Salt", "Leather", "Sandalwood", "Spices", "Amber"],
   "22": ["Vanilla", "Musk", "Amber", "Sandalwood"],
-  "23": ["White Rose", "Mixed Fruits", "White Musk", "Vanilla", "Sandalwood"],
+  "23": ["White Flowers", "Mixed Fruits", "White Musk", "Vanilla", "Sandalwood"],
   "24": ["White Musk", "Freesia", "Sandalwood", "Amber"],
   "25": ["Citrus", "White Flowers", "White Musk", "Sandalwood", "Amber"],
-  "26": ["Agarwood", "Spices", "Oud Wood", "Amber", "White Musk"],
-  "27": ["Oud Wood", "Vanilla", "Musk", "Amber", "Sandalwood"],
-  "28": ["Red Berries", "Red Rose", "Vanilla", "Amber", "Musk"],
-  "29": ["Red Berries", "Pink Rose", "Vanilla", "Musk", "Amber"],
-  "30": ["Oud Wood", "Musk", "Amber", "Cardamom"],
+  "26": ["Oud Wood", "Spices", "Agarwood", "Amber", "White Musk"],
+  "27": ["Oud Wood", "Vanilla", "White Musk", "Amber", "Sandalwood"],
+  "28": ["Red Berries", "Red Rose", "Vanilla", "Amber", "White Musk"],
+  "29": ["Red Berries", "Pink Rose", "Vanilla", "White Musk", "Amber"],
+  "30": ["Oud Wood", "Amber", "White Musk", "Spices"],
 };
 
 export const productNotes: Record<string, NoteImage[]> = Object.fromEntries(
