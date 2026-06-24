@@ -7,7 +7,7 @@ import CartItem from "@/components/CartItem";
 import Emblem from "@/components/Emblem";
 
 export default function CartPage() {
-  const { t, lang } = useLang();
+  const { t, lang, dir } = useLang();
   const { items, totalPrice } = useCart();
 
   if (items.length === 0) {
@@ -33,11 +33,11 @@ export default function CartPage() {
   }
 
   return (
-    <div className="page-transition pt-24 pb-24 min-h-screen bg-noir">
+    <div className="page-transition pt-24 pb-24 min-h-screen bg-noir" dir={dir}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-12 mt-4 border-b border-ivory/12 pb-8">
-          <p className="eyebrow text-crimson-light mb-4">Your Order</p>
+          <p className="eyebrow text-crimson-light mb-4">{t.cart.yourOrder}</p>
           <h1 className="display text-5xl sm:text-6xl text-ivory" style={{ fontWeight: 700 }}>
             {t.cart.title}
           </h1>
@@ -58,7 +58,7 @@ export default function CartPage() {
           <div className="lg:col-span-1">
             <div className="bg-[#15100F] border border-ivory/12 rounded-2xl p-8 sticky top-28">
               <h3 className="display text-2xl text-ivory mb-6" style={{ fontWeight: 500 }}>
-                Order Summary
+                {t.cart.orderSummary}
               </h3>
 
               {/* Item list */}
@@ -113,12 +113,12 @@ export default function CartPage() {
 
               {/* Checkout button */}
               <Link href="/checkout" className="btn-pill w-full flex justify-center text-center">
-                Proceed to Checkout
+                {t.cart.proceedCheckout}
               </Link>
 
               {/* Continue shopping */}
               <Link href="/products" className="btn-pill-ghost w-full mt-3 flex justify-center text-center">
-                Continue Shopping
+                {t.cart.continueShopping}
               </Link>
             </div>
           </div>

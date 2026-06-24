@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Emblem from "@/components/Emblem";
 import { useLang } from "@/context/LanguageContext";
@@ -31,6 +31,14 @@ const inputCls =
   "w-full bg-transparent border border-obsidian/15 rounded-lg px-4 py-3 text-sm font-body text-obsidian placeholder-obsidian/30 focus:outline-none focus:border-crimson transition-colors";
 
 export default function AdminLoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-ivory" />}>
+      <AdminLoginInner />
+    </Suspense>
+  );
+}
+
+function AdminLoginInner() {
   const { lang, dir } = useLang();
   const c = copy[lang];
   const router = useRouter();
@@ -121,7 +129,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="btn-crimson w-full text-[10px] mt-2 disabled:opacity-50"
+            className="btn-crimson w-full text-[10px] mt-2 rounded-full hover:shadow-luxury transition-shadow disabled:opacity-50"
           >
             {submitting ? c.submitting : c.submit}
           </button>

@@ -8,6 +8,10 @@ export interface Order {
   customerName: string;
   customerEmail?: string;
   customerPhone?: string;
+  customerAddress?: string;
+  customerCity?: string;
+  paymentMethod?: "cod" | "visa";
+  cardLast4?: string;
   productId: string;
   productName: string;
   quantity: number;
@@ -69,6 +73,15 @@ export async function POST(request: Request) {
   const customerName = String(body.customerName ?? "").trim();
   const customerEmail = String(body.customerEmail ?? "").trim();
   const customerPhone = String(body.customerPhone ?? "").trim();
+  const customerAddress = String(body.customerAddress ?? "").trim();
+  const customerCity = String(body.customerCity ?? "").trim();
+  const paymentMethod =
+    body.paymentMethod === "visa" ? "visa" : body.paymentMethod === "cod" ? "cod" : undefined;
+  // Only the last 4 digits are ever accepted/stored — never the full card number.
+  const cardLast4 =
+    paymentMethod === "visa"
+      ? String(body.cardLast4 ?? "").replace(/\D/g, "").slice(-4) || undefined
+      : undefined;
   const productId = String(body.productId ?? "").trim();
   const quantity = Math.max(1, Math.floor(Number(body.quantity) || 1));
   const status = String(body.status ?? "pending") as Order["status"];
@@ -99,6 +112,10 @@ export async function POST(request: Request) {
     customerName,
     customerEmail: customerEmail || undefined,
     customerPhone: customerPhone || undefined,
+    customerAddress: customerAddress || undefined,
+    customerCity: customerCity || undefined,
+    paymentMethod,
+    cardLast4,
     productId: product.id,
     productName: product.nameEn,
     quantity,

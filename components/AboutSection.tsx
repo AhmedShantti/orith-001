@@ -25,7 +25,7 @@ export default function AboutSection() {
               style={{ fontWeight: 700, lineHeight: 0.95 }}
             >
               {lang === "ar" ? (
-                <>عن<br />البيت</>
+                <>من<br />نحن</>
               ) : (
                 <>ABOUT<br />US</>
               )}

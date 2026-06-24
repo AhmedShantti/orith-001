@@ -88,7 +88,7 @@ const raw: Record<string, string[]> = {
   "27": ["Oud Wood", "Vanilla", "White Musk", "Amber", "Sandalwood"],
   "28": ["Red Berries", "Red Rose", "Vanilla", "Amber", "White Musk"],
   "29": ["Red Berries", "Pink Rose", "Vanilla", "White Musk", "Amber"],
-  "30": ["Oud Wood", "Amber", "White Musk", "Spices"],
+  "30": ["Oud Wood", "White Musk", "Amber", "Spices"],
 };
 
 export const productNotes: Record<string, NoteImage[]> = Object.fromEntries(

@@ -188,21 +188,21 @@ export default function CataloguePage() {
             setShowForm((v) => !v);
             setFormError(null);
           }}
-          className="btn-crimson text-[10px] self-start md:self-auto"
+          className="btn-crimson text-[10px] rounded-full hover:shadow-luxury transition-shadow self-start md:self-auto"
         >
           {showForm ? d.catalogue.cancel : `+ ${d.catalogue.addProduct}`}
         </button>
       </div>
 
       {success && (
-        <div className="mb-8 border border-emerald-700/30 bg-emerald-700/5 px-6 py-4">
+        <div className="mb-8 border border-emerald-700/30 bg-emerald-700/5 px-6 py-4 rounded-xl">
           <p className="eyebrow text-[10px] text-emerald-700">✓ {d.addForm.added}</p>
         </div>
       )}
 
       {/* Add product form */}
       {showForm && (
-        <div className="border border-crimson/20 bg-ivory p-8 mb-12">
+        <div className="border border-crimson/20 bg-ivory p-8 mb-12 rounded-2xl shadow-card">
           <p className="eyebrow text-crimson mb-1">{d.addForm.title}</p>
           <p className="font-body text-xs text-obsidian/45 mb-8">
             {d.addForm.subtitle}
@@ -352,7 +352,7 @@ export default function CataloguePage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="btn-crimson text-[10px] disabled:opacity-50"
+                className="btn-crimson text-[10px] rounded-full hover:shadow-luxury transition-shadow disabled:opacity-50"
               >
                 {saving ? d.addForm.saving : d.addForm.save}
               </button>
@@ -398,7 +398,7 @@ export default function CataloguePage() {
       </p>
 
       {/* Table */}
-      <div className="border border-obsidian/10 overflow-x-auto">
+      <div className="border border-obsidian/10 rounded-2xl overflow-hidden shadow-card overflow-x-auto">
         <table className="w-full min-w-[680px]">
           <thead>
             <tr className="bg-obsidian/[0.03] border-b border-obsidian/10">

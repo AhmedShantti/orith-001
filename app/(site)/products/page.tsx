@@ -49,7 +49,7 @@ export default function ProductsPage() {
       <div className="max-w-[1500px] mx-auto px-6 lg:px-10 mb-14">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-ivory/12 pb-10">
           <div>
-            <p className="eyebrow text-crimson-light mb-5">Maison de Parfum · Collection</p>
+            <p className="eyebrow text-crimson-light mb-5">{t.products.collectionTag}</p>
             <h1 className="display text-5xl sm:text-6xl lg:text-7xl text-ivory" style={{ fontWeight: 700 }}>
               {t.products.title}
             </h1>
@@ -100,14 +100,15 @@ export default function ProductsPage() {
 
         {/* Results count */}
         <p className="eyebrow text-[9px] text-ivory/40 mb-8">
-          {String(filtered.length).padStart(2, "0")} — Fragrance{filtered.length !== 1 ? "s" : ""}
+          {String(filtered.length).padStart(2, "0")} —{" "}
+          {filtered.length !== 1 ? t.products.fragrances : t.products.fragrance}
         </p>
 
         {/* Grid */}
         {loading ? (
           <div className="text-center py-24 flex flex-col items-center gap-5">
             <Emblem size={40} className="text-crimson-light animate-pulse" />
-            <p className="eyebrow text-[10px] text-ivory/40">Loading…</p>
+            <p className="eyebrow text-[10px] text-ivory/40">{t.products.loading}</p>
           </div>
         ) : filtered.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -123,7 +124,7 @@ export default function ProductsPage() {
               onClick={() => { setSearch(""); setActiveCategory("all"); }}
               className="eyebrow text-[10px] text-crimson-light link-underline"
             >
-              Clear filters
+              {t.products.clearFilters}
             </button>
           </div>
         )}

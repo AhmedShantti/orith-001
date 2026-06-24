@@ -62,9 +62,9 @@ export default function EssenceSection() {
           <Reveal delay={2}>
             <div className="space-y-0 max-w-md mb-12">
               {[
-                ["Concentration", "Extrait de Parfum"],
-                ["Format", "100 ML · 3.4 FL.OZ."],
-                ["Application", "Vaporisateur Natural Spray"],
+                [lang === "ar" ? "التركيز" : "Concentration", "Extrait de Parfum"],
+                [lang === "ar" ? "الحجم" : "Format", "100 ML · 3.4 FL.OZ."],
+                [lang === "ar" ? "الاستخدام" : "Application", "Vaporisateur Natural Spray"],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-center justify-between py-4 border-t border-ivory/10 last:border-b">
                   <span className="eyebrow text-ivory/40">{k}</span>

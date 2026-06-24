@@ -66,7 +66,7 @@ export default function DashboardLayout({
                 <Link
                   key={href}
                   href={href}
-                  className={`flex items-center gap-3 eyebrow text-[10px] px-4 py-3 whitespace-nowrap border-s-2 transition-colors ${
+                  className={`flex items-center gap-3 eyebrow text-[10px] px-4 py-3 whitespace-nowrap border-s-2 rounded-e-xl transition-colors ${
                     active
                       ? "border-crimson-light text-ivory bg-ivory/[0.06]"
                       : "border-transparent text-ivory/50 hover:text-ivory hover:bg-ivory/[0.03]"
@@ -83,14 +83,14 @@ export default function DashboardLayout({
           <div className="px-3 lg:px-6 py-4 lg:py-6 lg:border-t border-ivory/10 flex items-center lg:block">
             <button
               onClick={() => setLang(lang === "en" ? "ar" : "en")}
-              className="flex items-center gap-2 eyebrow text-[10px] text-ivory/60 hover:text-ivory border border-ivory/20 hover:border-ivory/40 px-3 py-2 transition-colors w-full justify-center lg:mb-3"
+              className="flex items-center gap-2 eyebrow text-[10px] text-ivory/60 hover:text-ivory border border-ivory/20 hover:border-ivory/40 rounded-full px-3 py-2 transition-colors w-full justify-center lg:mb-3"
             >
               <GlobeIcon size={14} className="shrink-0" />
               <span>{lang === "en" ? "العربية" : "English"}</span>
             </button>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 eyebrow text-[10px] text-ivory/60 hover:text-ivory border border-ivory/20 hover:border-ivory/40 px-3 py-2 transition-colors w-full justify-center lg:mb-5"
+              className="flex items-center gap-2 eyebrow text-[10px] text-ivory/60 hover:text-ivory border border-ivory/20 hover:border-ivory/40 rounded-full px-3 py-2 transition-colors w-full justify-center lg:mb-5"
             >
               <span>{lang === "en" ? "Sign Out" : "تسجيل الخروج"}</span>
             </button>

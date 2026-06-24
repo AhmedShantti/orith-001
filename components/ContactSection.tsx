@@ -15,14 +15,14 @@ export default function ContactSection() {
   const { t } = useLang();
 
   const rows = [
-    { label: t.contact.phone, value: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}` },
-    { label: t.contact.whatsapp, value: WHATSAPP, href: `https://wa.me/${WHATSAPP.replace("+", "")}` },
-    { label: t.contact.email, value: EMAIL, href: `mailto:${EMAIL}` },
-    { label: t.contact.instagram, value: "@orith.eygpt", href: INSTAGRAM },
-    { label: t.contact.facebook, value: "ORITH", href: FACEBOOK },
-    { label: t.contact.tiktok, value: "@orith.eygpt", href: TIKTOK },
-    { label: t.contact.address, value: t.contact.addressValue, href: "#" },
-    { label: t.contact.hours, value: t.contact.hoursValue, href: "#" },
+    { label: t.contact.phone, value: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}`, ltr: true },
+    { label: t.contact.whatsapp, value: WHATSAPP, href: `https://wa.me/${WHATSAPP.replace("+", "")}`, ltr: true },
+    { label: t.contact.email, value: EMAIL, href: `mailto:${EMAIL}`, ltr: true },
+    { label: t.contact.instagram, value: "@orith.eygpt", href: INSTAGRAM, ltr: true },
+    { label: t.contact.facebook, value: "ORITH", href: FACEBOOK, ltr: true },
+    { label: t.contact.tiktok, value: "@orith.eygpt", href: TIKTOK, ltr: true },
+    { label: t.contact.address, value: t.contact.addressValue, href: "#", ltr: false },
+    { label: t.contact.hours, value: t.contact.hoursValue, href: "#", ltr: false },
   ];
 
   return (
@@ -48,7 +48,13 @@ export default function ContactSection() {
               className="group flex items-center justify-between gap-6 py-6 border-b border-obsidian/12 hover:px-4 transition-all duration-300"
             >
               <span className="eyebrow text-obsidian/40 group-hover:text-crimson transition-colors">{r.label}</span>
-              <span className="font-body text-sm sm:text-base text-obsidian/80 tracking-wide text-right">{r.value}</span>
+              <span
+                className="font-body text-sm sm:text-base text-obsidian/80 tracking-wide text-right"
+                dir={r.ltr ? "ltr" : undefined}
+                style={r.ltr ? { unicodeBidi: "isolate" } : undefined}
+              >
+                {r.value}
+              </span>
             </a>
           ))}
         </Reveal>

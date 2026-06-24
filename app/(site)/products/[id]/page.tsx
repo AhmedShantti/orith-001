@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useLang } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
+import { categories } from "@/data/products";
+import { ingredientsForProduct } from "@/data/ingredients";
 import type { Product } from "@/types";
 import Emblem from "@/components/Emblem";
 
@@ -44,7 +46,7 @@ export default function ProductDetailsPage() {
     return (
       <div className="pt-32 pb-24 min-h-screen bg-noir flex flex-col items-center justify-center gap-5">
         <Emblem size={40} className="text-crimson-light animate-pulse" />
-        <p className="eyebrow text-[10px] text-ivory/40">Loading…</p>
+        <p className="eyebrow text-[10px] text-ivory/40">{t.details.loading}</p>
       </div>
     );
   }
@@ -54,10 +56,10 @@ export default function ProductDetailsPage() {
       <div className="pt-32 pb-24 min-h-screen bg-noir flex items-center justify-center">
         <div className="text-center">
           <p className="font-display text-3xl font-light text-ivory/40" style={{ fontFamily: "var(--font-cinzel)" }}>
-            Product not found
+            {t.details.notFound}
           </p>
           <Link href="/products" className="mt-6 inline-block text-crimson-light text-sm tracking-widest uppercase font-body hover:underline">
-            ← Back to Collection
+            ← {t.details.backCollection}
           </Link>
         </div>
       </div>
@@ -66,6 +68,28 @@ export default function ProductDetailsPage() {
 
   const name = lang === "ar" ? product.nameAr : product.nameEn;
   const desc = lang === "ar" ? product.descriptionAr : product.descriptionEn;
+  const categoryEntry = categories.find((c) => c.id === product.category);
+  const categoryLabel = categoryEntry
+    ? lang === "ar"
+      ? categoryEntry.labelAr
+      : categoryEntry.labelEn
+    : product.category;
+
+  // Ingredient photos for this perfume. Prefer the real per-product note photos;
+  // otherwise fall back to the scent-sheet / category ingredients so EVERY
+  // product shows its ingredients (with a photo when we have one, else a token).
+  const ingredients =
+    product.noteImages && product.noteImages.length > 0
+      ? product.noteImages.map((n) => ({
+          src: n.src,
+          labelEn: n.labelEn,
+          labelAr: n.labelAr,
+        }))
+      : ingredientsForProduct(product).map((i) => ({
+          src: i.src,
+          labelEn: i.labelEn,
+          labelAr: i.labelAr,
+        }));
 
   const handleAdd = () => {
     addItem(product, selectedSize);
@@ -123,7 +147,7 @@ export default function ProductDetailsPage() {
           <div className="pt-4">
             {/* Category */}
             <p className="text-xs tracking-[0.4em] uppercase text-crimson-light font-body mb-4">
-              {product.category}
+              {categoryLabel}
             </p>
 
             {/* Name */}
@@ -184,83 +208,56 @@ export default function ProductDetailsPage() {
             {/* Add to cart */}
             <button onClick={handleAdd} className="w-full mb-4">
               <span className={`btn-pill w-full !py-4 ${added ? "!bg-obsidian !border-obsidian" : ""}`}>
-                {added ? "✓ Added to Cart" : t.products.addToCart}
+                {added ? `✓ ${t.details.added}` : t.products.addToCart}
               </span>
             </button>
 
-            <Link href="/cart" className="btn-pill-ghost w-full">
-              {t.nav.cart} →
-            </Link>
-
-            {/* Fragrance notes — illustrated by ingredient photos */}
-            {product.noteImages && product.noteImages.length > 0 ? (
+            {/* Fragrance notes — illustrated by ingredient photos. Every product
+                shows its ingredients: a real photo when we have one, otherwise an
+                elegant labelled token so the ingredient is still named. */}
+            {ingredients.length > 0 && (
               <div className="mt-12">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="gold-line" />
                   <h3 className="text-xs tracking-[0.4em] uppercase font-body text-crimson-light">
-                    {t.details.fragrance}
+                    {t.details.ingredients}
                   </h3>
                   <div className="gold-line" />
                 </div>
 
                 <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                  {product.noteImages.map((note) => (
-                    <div
-                      key={note.src}
-                      className="group/note bg-[#15100F] border border-ivory/10 rounded-xl p-3 text-center transition-colors hover:border-crimson/40"
-                    >
-                      <div className="relative aspect-square mb-2">
-                        <Image
-                          src={note.src}
-                          alt={lang === "ar" ? note.labelAr : note.labelEn}
-                          fill
-                          sizes="(max-width: 640px) 30vw, 120px"
-                          className="object-contain transition-transform duration-300 group-hover/note:scale-105"
-                        />
+                  {ingredients.map((note, i) => {
+                    const label = lang === "ar" ? note.labelAr : note.labelEn;
+                    return (
+                      <div
+                        key={`${note.src ?? note.labelEn}-${i}`}
+                        className="group/note bg-[#15100F] border border-ivory/10 rounded-xl p-3 text-center transition-colors hover:border-crimson/40"
+                      >
+                        <div className="relative aspect-square mb-2 flex items-center justify-center">
+                          {note.src ? (
+                            <Image
+                              src={note.src}
+                              alt={label}
+                              fill
+                              sizes="(max-width: 640px) 30vw, 120px"
+                              className="object-contain transition-transform duration-300 group-hover/note:scale-105"
+                            />
+                          ) : (
+                            <Emblem
+                              size={34}
+                              className="text-crimson-light/60 transition-transform duration-300 group-hover/note:scale-105"
+                            />
+                          )}
+                        </div>
+                        <p className="text-[11px] font-body text-ivory/70 leading-tight">
+                          {label}
+                        </p>
                       </div>
-                      <p className="text-[11px] font-body text-ivory/70 leading-tight">
-                        {lang === "ar" ? note.labelAr : note.labelEn}
-                      </p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
-            ) : product.notes ? (
-              <div className="mt-12">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="gold-line" />
-                  <h3 className="text-xs tracking-[0.4em] uppercase font-body text-crimson-light">
-                    {t.details.fragrance}
-                  </h3>
-                  <div className="gold-line" />
-                </div>
-
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    { label: t.details.topNotes, notes: product.notes.top, icon: "◇" },
-                    { label: t.details.heartNotes, notes: product.notes.heart, icon: "♡" },
-                    { label: t.details.baseNotes, notes: product.notes.base, icon: "○" },
-                  ].map((group) => (
-                    <div
-                      key={group.label}
-                      className="bg-[#15100F] border border-ivory/10 rounded-xl p-5 text-center"
-                    >
-                      <div className="text-crimson-light text-lg mb-2">{group.icon}</div>
-                      <p className="eyebrow text-[9px] text-ivory/40 mb-3">
-                        {group.label}
-                      </p>
-                      <div className="flex flex-col gap-1">
-                        {group.notes.map((n) => (
-                          <span key={n} className="text-xs font-body text-ivory/70">
-                            {n}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : null}
+            )}
           </div>
         </div>
 
@@ -271,7 +268,7 @@ export default function ProductDetailsPage() {
               <div className="flex items-center justify-center gap-4 mb-3">
                 <div className="gold-line" />
                 <span className="text-xs tracking-[0.4em] uppercase text-crimson-light font-body">
-                  You May Also Like
+                  {t.details.youMayLike}
                 </span>
                 <div className="gold-line" />
               </div>

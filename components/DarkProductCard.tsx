@@ -6,6 +6,7 @@ import { Product } from "@/types";
 import { useLang } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
 import { ingredientsForProduct } from "@/data/ingredients";
+import { categories } from "@/data/products";
 import Emblem from "@/components/Emblem";
 
 /**
@@ -19,6 +20,12 @@ export default function DarkProductCard({ product }: { product: Product }) {
 
   const name = lang === "ar" ? product.nameAr : product.nameEn;
   const ingredients = ingredientsForProduct(product);
+  const categoryEntry = categories.find((c) => c.id === product.category);
+  const categoryLabel = categoryEntry
+    ? lang === "ar"
+      ? categoryEntry.labelAr
+      : categoryEntry.labelEn
+    : product.category;
 
   const badgeLabels: Record<string, string> = {
     bestseller: t.badges.bestseller,
@@ -62,7 +69,7 @@ export default function DarkProductCard({ product }: { product: Product }) {
       </Link>
 
       <div className="flex flex-col flex-1 px-5 pt-5 pb-5">
-        <p className="eyebrow text-crimson-light text-[9px] mb-2">{product.category}</p>
+        <p className="eyebrow text-crimson-light text-[9px] mb-2">{categoryLabel}</p>
         <Link href={`/products/${product.id}`}>
           <h3 className="product-name text-xl text-ivory leading-tight hover:text-crimson-light transition-colors" lang={lang}>
             {name}

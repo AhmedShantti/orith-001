@@ -35,7 +35,7 @@ export default function ContactPage() {
   const isAr = lang === "ar";
 
   const copy = {
-    reach: isAr ? "تواصل مع المنزل" : "Reach the Maison",
+    reach: isAr ? "تواصل مع أوريث" : "Reach the Maison",
     intro: isAr
       ? "سواء كانت توصية شخصية، طلب خاص، أو مجرد سؤال — فريق أوريث متاح على مدار الساعة للرد عليك."
       : "Whether it's a personal recommendation, a bespoke request, or simply a question — the ORITH team is here for you, around the clock.",
@@ -53,12 +53,13 @@ export default function ContactPage() {
   };
 
   const channels = [
-    { label: t.contact.phone, value: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}` },
-    { label: t.contact.email, value: EMAIL, href: `mailto:${EMAIL}` },
+    { label: t.contact.phone, value: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}`, ltr: true },
+    { label: t.contact.email, value: EMAIL, href: `mailto:${EMAIL}`, ltr: true },
     {
       label: copy.available,
       value: isAr ? "في خدمتك دائماً" : "We're always at your service",
       href: null as string | null,
+      ltr: false,
     },
   ];
 
@@ -110,7 +111,11 @@ export default function ContactPage() {
                     <span className="eyebrow text-[10px] text-ivory/40 group-hover:text-crimson-light transition-colors">
                       {c.label}
                     </span>
-                    <span className="font-body text-sm sm:text-base text-ivory/85 tracking-wide text-end">
+                    <span
+                      className="font-body text-sm sm:text-base text-ivory/85 tracking-wide text-end"
+                      dir={c.ltr ? "ltr" : undefined}
+                      style={c.ltr ? { unicodeBidi: "isolate" } : undefined}
+                    >
                       {c.value}
                     </span>
                   </>
