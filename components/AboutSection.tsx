@@ -32,11 +32,55 @@ export default function AboutSection() {
             </h2>
           </Reveal>
           <Reveal delay={1}>
-            <p className="font-body text-ivory/55 text-base leading-relaxed max-w-md mb-9">
-              {lang === "ar"
-                ? "منذ عام ١٩٩٥، تصنع أوريث عطورًا خالدة بدقة وذوق رفيع. كل قارورة تعبير عن الأناقة الهادئة — مزيج فاخر من النوتات الشرقية والزهرية والخشبية صُمم ليدوم."
-                : "Since 1995, ORITH has crafted timeless fragrances with precision and refinement. Every flacon is a statement of quiet elegance — a luxurious blend of oriental, floral, and woody accords made to endure."}
-            </p>
+            {lang === "ar" ? (
+              <div className="font-body text-ivory/55 text-base leading-relaxed max-w-md mb-9 space-y-4">
+                <p>
+                  وُلدت أوريث من القوة الهادئة التي تحملها البصمة الخاصة. ذلك
+                  العطر الذي يبقى في الذاكرة. ذلك المنتج الذي تعود إليه دائمًا.
+                  ذلك الاختيار الذي تشعر أنه صُنع من أجلك.
+                </p>
+                <p>
+                  من هذه الفكرة، نشأت أوريث — مكان للعطور الأصلية وأساسيات الجمال
+                  التي لا تُختار بالصدفة، بل بالذوق والثقة والقصد.
+                </p>
+                <p>
+                  نؤمن بأن الجمال يجب ألا يكون عشوائيًا أبدًا. بل يجب أن يكون
+                  شخصيًا، راقيًا، وصادقًا مع من يحمله.
+                </p>
+                <p>
+                  لذلك يُنتقى كل منتج في أوريث بعناية ليحمل إحساسًا وحضورًا وأثرًا
+                  يدوم.
+                </p>
+                <p>
+                  أوريث ليست عن شراء الجمال. بل عن اكتشاف ما يصبح جزءًا منك.
+                </p>
+              </div>
+            ) : (
+              <div className="font-body text-ivory/55 text-base leading-relaxed max-w-md mb-9 space-y-4">
+                <p>
+                  ORITH was inspired by the quiet power of a signature. That one
+                  scent people remember. That one product you keep coming back
+                  to. That one choice that feels like it was made for you.
+                </p>
+                <p>
+                  From this idea, ORITH was created—a place for original perfumes
+                  and beauty essentials that are not chosen by chance, but by
+                  taste, trust, and intention.
+                </p>
+                <p>
+                  We believe beauty should never feel random. It should feel
+                  personal, refined, and true to the person wearing it.
+                </p>
+                <p>
+                  That is why every product at ORITH is carefully selected to
+                  carry a feeling, a presence, and a lasting impression.
+                </p>
+                <p>
+                  ORITH is not about buying beauty. It is about finding what
+                  becomes part of you.
+                </p>
+              </div>
+            )}
           </Reveal>
           <Reveal delay={2}>
             <Link href="/products" className="btn-pill">

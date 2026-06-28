@@ -1,14 +1,11 @@
 "use client";
 import React from "react";
-import { useLang } from "@/context/LanguageContext";
 
-const CUES_EN = ["OUD", "L'AMOUR", "EXTRAIT", "MAISON", "EST·1995", "ESSENCE"];
-const CUES_AR = ["عود", "لامور", "إكستريه", "ميزون", "١٩٩٥", "جوهر"];
+// Tape cues are always shown in English, even when the site is in Arabic.
+const CUES = ["SIGNATURE", "AURA", "ALLURE", "ÉLIXIR", "RADIANCE", "VELVET"];
 
 export default function PlusMarquee() {
-  const { lang } = useLang();
-  const cues = lang === "ar" ? CUES_AR : CUES_EN;
-  const loop = [...cues, ...cues, ...cues, ...cues];
+  const loop = [...CUES, ...CUES, ...CUES, ...CUES];
 
   return (
     <div className="bg-noir-warm border-y border-ivory/10 py-6 plus-marquee">
