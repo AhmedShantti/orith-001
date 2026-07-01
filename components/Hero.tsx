@@ -20,7 +20,7 @@ export default function Hero() {
     lang === "ar" ? selectedProduct.descriptionAr : selectedProduct.descriptionEn;
 
   return (
-    <section className="bg-noir relative min-h-screen flex flex-col overflow-hidden text-ivory">
+    <section className="bg-noir relative min-h-screen flex flex-col overflow-hidden text-obsidian">
       {/* Vignette top + bottom */}
       <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black to-transparent pointer-events-none z-[2]" />
       <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black to-transparent pointer-events-none z-[2]" />
@@ -30,7 +30,7 @@ export default function Hero() {
         {/* Wordmark spread edge-to-edge across the top — bottle overlaps the middle */}
         <div className="absolute inset-x-0 top-[14%] px-5 sm:px-10 lg:px-14 pointer-events-none select-none z-0">
           <div
-            className="display leading-[0.85] text-ivory/90 flex justify-between w-full"
+            className="display leading-[0.85] text-obsidian/90 flex justify-between w-full"
             style={{
               fontFamily: "var(--font-cinzel)",
               fontWeight: 400,
@@ -66,25 +66,25 @@ export default function Hero() {
           <p className="eyebrow text-crimson-light mb-4">
             {lang === "ar" ? "بيت العطور" : "Maison de Parfum"}
           </p>
-          <p className="font-body text-[13px] text-ivory/60 leading-relaxed mb-7">
+          <p className="font-body text-[13px] text-obsidian/60 leading-relaxed mb-7">
             {selectedDesc.length > 135 ? selectedDesc.slice(0, 132) + "…" : selectedDesc}
           </p>
           <Link href={`/products/${selectedProduct.id}`} className="btn-pill mb-6">
             {lang === "ar" ? "تسوق الآن" : "Shop Now"}
           </Link>
-          <p className="product-name text-lg text-ivory/90 leading-tight mt-2" lang={lang}>
+          <p className="product-name text-lg text-obsidian/90 leading-tight mt-2" lang={lang}>
             {selectedName}
           </p>
           <p className="display text-base text-sand mt-1" style={{ fontWeight: 500 }}>
             {selectedProduct.price.toLocaleString()}
-            <span className="font-body text-[10px] text-ivory/40 ms-1.5 tracking-widest">
+            <span className="font-body text-[10px] text-obsidian/40 ms-1.5 tracking-widest">
               {t.details.inEgp}
             </span>
           </p>
         </div>
 
         {/* Emblem badge bottom-start (ZORVYN circular logo cue) */}
-        <div className="absolute bottom-6 start-6 z-20 w-12 h-12 rounded-full border border-ivory/15 items-center justify-center hidden lg:flex">
+        <div className="absolute bottom-6 start-6 z-20 w-12 h-12 rounded-full border border-obsidian/15 items-center justify-center hidden lg:flex">
           <Emblem size={22} className="text-crimson-light" />
         </div>
 
@@ -92,7 +92,7 @@ export default function Hero() {
         <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-4">
           <button
             onClick={() => setSelected((s) => (s - 1 + HERO_BOTTLES.length) % HERO_BOTTLES.length)}
-            className="text-ivory/40 hover:text-crimson-light transition-colors"
+            className="text-obsidian/40 hover:text-crimson-light transition-colors"
             aria-label="Previous bottle"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
@@ -113,7 +113,7 @@ export default function Hero() {
           </div>
           <button
             onClick={() => setSelected((s) => (s + 1) % HERO_BOTTLES.length)}
-            className="text-ivory/40 hover:text-crimson-light transition-colors"
+            className="text-obsidian/40 hover:text-crimson-light transition-colors"
             aria-label="Next bottle"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
@@ -125,8 +125,8 @@ export default function Hero() {
 
       {/* Mobile + tablet copy (stacked, below the stage) */}
       <div className="relative z-20 lg:hidden flex flex-col items-center text-center px-6 mb-6">
-        <p className="product-name text-2xl text-ivory mb-2" lang={lang}>{selectedName}</p>
-        <p className="font-body text-xs text-ivory/55 leading-relaxed max-w-xs mb-5">
+        <p className="product-name text-2xl text-obsidian mb-2" lang={lang}>{selectedName}</p>
+        <p className="font-body text-xs text-obsidian/55 leading-relaxed max-w-xs mb-5">
           {selectedDesc.length > 120 ? selectedDesc.slice(0, 117) + "…" : selectedDesc}
         </p>
         <Link href={`/products/${selectedProduct.id}`} className="btn-pill">

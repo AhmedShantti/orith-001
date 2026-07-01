@@ -41,7 +41,7 @@ export default function ProductCarousel({
       <div className="max-w-[1500px] mx-auto px-6 lg:px-10">
         <Reveal className="text-center mb-14">
           <h2
-            className="display text-ivory text-4xl sm:text-6xl lg:text-7xl"
+            className="display text-obsidian text-4xl sm:text-6xl lg:text-7xl"
             style={{ fontWeight: 700 }}
           >
             {heading}
@@ -72,7 +72,7 @@ export default function ProductCarousel({
               <path d={dir === "rtl" ? "M5 12h14M12 5l7 7-7 7" : "M19 12H5M12 19l-7-7 7-7"} />
             </svg>
           </button>
-          <Link href={viewAllHref} className="eyebrow text-[10px] text-ivory/60 hover:text-crimson-light transition-colors">
+          <Link href={viewAllHref} className="eyebrow text-[10px] text-obsidian/60 hover:text-crimson-light transition-colors">
             {lang === "ar" ? "عرض الكل" : "View All"}
           </Link>
           <button className="carousel-arrow" onClick={() => scroll(1)} aria-label="Next">

@@ -33,7 +33,7 @@ export default function FeaturedProducts() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-obsidian/10 border border-obsidian/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-ivory/10 border border-obsidian/10">
           {featured.map((product, i) => (
             <Reveal key={product.id} delay={(i % 4) as 0 | 1 | 2 | 3} className="bg-ivory">
               <ProductCard product={product} />

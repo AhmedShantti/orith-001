@@ -44,7 +44,7 @@ export default function ProductCard({ product, delay = 0 }: ProductCardProps) {
     <div className="tile group flex flex-col">
       <Link href={`/products/${product.id}`} className="block relative">
         {/* Image */}
-        <div className="relative overflow-hidden aspect-[3/4] bg-gradient-to-b from-[#FBF8F2] to-[#EFE7DB] flex items-center justify-center">
+        <div className="relative overflow-hidden aspect-[3/4] bg-gradient-to-b from-[#FBFBF9] to-[#ECEBE6] flex items-center justify-center">
           <Image
             src={product.image}
             alt={name}
@@ -55,15 +55,15 @@ export default function ProductCard({ product, delay = 0 }: ProductCardProps) {
           {/* Badge — minimal editorial tag */}
           {product.badge && (
             <span
-              className={`absolute top-4 ${lang === "ar" ? "right-4" : "left-4"} eyebrow text-[8px] px-2.5 py-1 bg-obsidian text-ivory`}
+              className={`absolute top-4 ${lang === "ar" ? "right-4" : "left-4"} eyebrow text-[8px] px-2.5 py-1 bg-ivory text-obsidian`}
             >
               {badgeLabels[product.badge]}
             </span>
           )}
 
           {/* View overlay bar */}
-          <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-500 bg-obsidian/85 backdrop-blur-sm py-3 text-center">
-            <span className="eyebrow text-ivory/90 text-[9px]">{t.products.viewDetails}</span>
+          <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-500 bg-ivory/85 backdrop-blur-sm py-3 text-center">
+            <span className="eyebrow text-obsidian/90 text-[9px]">{t.products.viewDetails}</span>
           </div>
         </div>
       </Link>
@@ -110,7 +110,7 @@ export default function ProductCard({ product, delay = 0 }: ProductCardProps) {
             aria-label={t.products.addToCart}
             className={`w-10 h-10 flex items-center justify-center border transition-all duration-300 ${
               added
-                ? "bg-obsidian border-obsidian text-ivory"
+                ? "bg-ivory border-obsidian text-obsidian"
                 : "border-obsidian/25 text-obsidian hover:bg-crimson hover:border-crimson hover:text-ivory"
             }`}
           >

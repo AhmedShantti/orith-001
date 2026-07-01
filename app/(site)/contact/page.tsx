@@ -80,13 +80,14 @@ export default function ContactPage() {
       <div className="max-w-[1500px] mx-auto px-6 lg:px-10 mb-20">
         <div className="text-center">
           <div className="flex justify-center mb-6">
-            <Emblem size={34} className="text-crimson-light" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-mark.svg" alt="ORITH" className="brand-logo h-11 w-auto" />
           </div>
           <p className="eyebrow text-crimson-light mb-5">Contact</p>
-          <h1 className="display text-5xl sm:text-6xl lg:text-7xl text-ivory" style={{ fontWeight: 700 }}>
+          <h1 className="display text-5xl sm:text-6xl lg:text-7xl text-obsidian" style={{ fontWeight: 700 }}>
             {t.contact.title}
           </h1>
-          <p className="accent-serif text-ivory/55 text-xl mt-5 max-w-xl mx-auto leading-relaxed">
+          <p className="accent-serif text-obsidian/55 text-xl mt-5 max-w-xl mx-auto leading-relaxed">
             {t.contact.subtitle}
           </p>
         </div>
@@ -96,23 +97,23 @@ export default function ContactPage() {
         <div className="grid lg:grid-cols-2 gap-x-20 gap-y-16 items-start">
           {/* Left: info */}
           <div>
-            <h2 className="display text-3xl sm:text-4xl text-ivory mb-6" style={{ fontWeight: 500 }}>
+            <h2 className="display text-3xl sm:text-4xl text-obsidian mb-6" style={{ fontWeight: 500 }}>
               {copy.reach}
             </h2>
-            <p className="accent-serif text-ivory/55 text-lg leading-relaxed mb-12 max-w-md">
+            <p className="accent-serif text-obsidian/55 text-lg leading-relaxed mb-12 max-w-md">
               {copy.intro}
             </p>
 
             {/* Channels — editorial hairline rows */}
-            <div className="border-t border-ivory/12">
+            <div className="border-t border-obsidian/12">
               {channels.map((c) => {
                 const inner = (
                   <>
-                    <span className="eyebrow text-[10px] text-ivory/40 group-hover:text-crimson-light transition-colors">
+                    <span className="eyebrow text-[10px] text-obsidian/40 group-hover:text-crimson-light transition-colors">
                       {c.label}
                     </span>
                     <span
-                      className="font-body text-sm sm:text-base text-ivory/85 tracking-wide text-end"
+                      className="font-body text-sm sm:text-base text-obsidian/85 tracking-wide text-end"
                       dir={c.ltr ? "ltr" : undefined}
                       style={c.ltr ? { unicodeBidi: "isolate" } : undefined}
                     >
@@ -124,14 +125,14 @@ export default function ContactPage() {
                   <a
                     key={c.label}
                     href={c.href}
-                    className="group flex items-center justify-between gap-6 py-6 border-b border-ivory/12 hover:px-3 transition-all duration-300"
+                    className="group flex items-center justify-between gap-6 py-6 border-b border-obsidian/12 hover:px-3 transition-all duration-300"
                   >
                     {inner}
                   </a>
                 ) : (
                   <div
                     key={c.label}
-                    className="group flex items-center justify-between gap-6 py-6 border-b border-ivory/12"
+                    className="group flex items-center justify-between gap-6 py-6 border-b border-obsidian/12"
                   >
                     {inner}
                   </div>
@@ -140,71 +141,73 @@ export default function ContactPage() {
             </div>
 
             {/* Socials */}
-            <h3 className="eyebrow text-[10px] text-ivory/40 mt-12 mb-5">{copy.follow}</h3>
+            <h3 className="eyebrow text-[10px] text-obsidian/40 mt-12 mb-5">{copy.follow}</h3>
             <div className="flex flex-wrap gap-3">
-              {socials.map(({ name, handle, href, Icon }) => (
+              {socials.map(({ name, href, Icon }) => (
                 <a
                   key={name}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-3 px-5 py-3 border border-ivory/15 rounded-full text-ivory/70 hover:text-ivory hover:border-crimson-light hover:bg-crimson/10 transition-all duration-300"
+                  aria-label={name}
+                  title={name}
+                  className="group w-12 h-12 flex items-center justify-center border border-obsidian/15 rounded-full text-obsidian/70 hover:text-ivory hover:border-crimson hover:bg-crimson transition-all duration-300"
                 >
                   <Icon />
-                  <span className="font-body text-xs tracking-wider">{handle}</span>
                 </a>
               ))}
             </div>
           </div>
 
           {/* Right: message form */}
-          <div className="bg-[#15100F] border border-ivory/12 rounded-2xl p-8 sm:p-10 relative overflow-hidden">
+          <div className="bg-[#FBFBF9] border border-obsidian/12 rounded-2xl p-8 sm:p-10 relative overflow-hidden">
             {sent ? (
               <div className="text-center py-16">
                 <div className="flex justify-center mb-7">
-                  <Emblem size={40} className="text-crimson-light" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/logo-mark.svg" alt="ORITH" className="brand-logo h-12 w-auto" />
                 </div>
-                <h3 className="display text-3xl text-ivory mb-4" style={{ fontWeight: 500 }}>
+                <h3 className="display text-3xl text-obsidian mb-4" style={{ fontWeight: 500 }}>
                   {copy.thanks}
                 </h3>
-                <p className="accent-serif text-ivory/55 text-lg leading-relaxed max-w-xs mx-auto">
+                <p className="accent-serif text-obsidian/55 text-lg leading-relaxed max-w-xs mx-auto">
                   {copy.thanksDesc}
                 </p>
               </div>
             ) : (
               <>
-                <h3 className="display text-2xl text-ivory mb-8" style={{ fontWeight: 500 }}>
+                <h3 className="display text-2xl text-obsidian mb-8" style={{ fontWeight: 500 }}>
                   {copy.formTitle}
                 </h3>
                 <form onSubmit={handleSubmit} className="flex flex-col gap-6">
                   <label className="block">
-                    <span className="eyebrow text-[10px] text-ivory/50 mb-3 block">{copy.name}</span>
+                    <span className="eyebrow text-[10px] text-obsidian/50 mb-3 block">{copy.name}</span>
                     <input
                       type="text"
                       required
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full bg-transparent border-b border-ivory/15 focus:border-crimson-light py-3 text-sm font-body text-ivory placeholder-ivory/25 focus:outline-none transition-colors"
+                      className="w-full bg-transparent border-b border-obsidian/15 focus:border-crimson-light py-3 text-sm font-body text-obsidian placeholder-obsidian/25 focus:outline-none transition-colors"
                     />
                   </label>
                   <label className="block">
-                    <span className="eyebrow text-[10px] text-ivory/50 mb-3 block">{copy.email}</span>
+                    <span className="eyebrow text-[10px] text-obsidian/50 mb-3 block">{copy.email}</span>
                     <input
                       type="email"
                       required
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full bg-transparent border-b border-ivory/15 focus:border-crimson-light py-3 text-sm font-body text-ivory placeholder-ivory/25 focus:outline-none transition-colors"
+                      className="w-full bg-transparent border-b border-obsidian/15 focus:border-crimson-light py-3 text-sm font-body text-obsidian placeholder-obsidian/25 focus:outline-none transition-colors"
                     />
                   </label>
                   <label className="block">
-                    <span className="eyebrow text-[10px] text-ivory/50 mb-3 block">{copy.message}</span>
+                    <span className="eyebrow text-[10px] text-obsidian/50 mb-3 block">{copy.message}</span>
                     <textarea
                       required
                       rows={4}
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      className="w-full bg-transparent border-b border-ivory/15 focus:border-crimson-light py-3 text-sm font-body text-ivory placeholder-ivory/25 focus:outline-none transition-colors resize-none"
+                      className="w-full bg-transparent border-b border-obsidian/15 focus:border-crimson-light py-3 text-sm font-body text-obsidian placeholder-obsidian/25 focus:outline-none transition-colors resize-none"
                     />
                   </label>
                   <button type="submit" className="btn-pill w-full mt-2 flex justify-center text-center">

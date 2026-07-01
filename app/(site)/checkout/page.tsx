@@ -167,9 +167,9 @@ export default function CheckoutPage() {
       <div className="page-transition pt-32 pb-24 min-h-screen bg-noir flex items-center justify-center">
         <div className="text-center max-w-sm mx-auto px-4">
           <div className="flex justify-center mb-8">
-            <Emblem size={48} className="text-ivory/20" />
+            <Emblem size={48} className="text-obsidian/20" />
           </div>
-          <h1 className="display text-4xl sm:text-5xl text-ivory mb-5" style={{ fontWeight: 500 }}>
+          <h1 className="display text-4xl sm:text-5xl text-obsidian mb-5" style={{ fontWeight: 500 }}>
             {lang === "ar" ? "سلتك فارغة" : "Your cart is empty"}
           </h1>
           <Link href="/products" className="btn-pill">
@@ -188,10 +188,10 @@ export default function CheckoutPage() {
             <Emblem size={48} className="text-crimson-light" />
           </div>
           <p className="eyebrow text-crimson-light mb-4">ORITH</p>
-          <h1 className="display text-4xl sm:text-5xl text-ivory mb-5" style={{ fontWeight: 600 }}>
+          <h1 className="display text-4xl sm:text-5xl text-obsidian mb-5" style={{ fontWeight: 600 }}>
             {c.successTitle}
           </h1>
-          <p className="accent-serif text-ivory/55 text-lg leading-relaxed mb-10">
+          <p className="accent-serif text-obsidian/55 text-lg leading-relaxed mb-10">
             {c.successDesc}
           </p>
           <Link href="/products" className="btn-pill">
@@ -279,21 +279,21 @@ export default function CheckoutPage() {
                     className={`flex items-center justify-center w-8 h-8 rounded-full border text-xs font-body ${
                       active
                         ? "bg-crimson border-crimson text-ivory"
-                        : "border-ivory/25 text-ivory/35"
+                        : "border-obsidian/25 text-obsidian/35"
                     }`}
                   >
                     {num}
                   </span>
                   <span
                     className={`eyebrow text-[10px] hidden sm:block ${
-                      active ? "text-ivory" : "text-ivory/35"
+                      active ? "text-obsidian" : "text-obsidian/35"
                     }`}
                   >
                     {lang === "ar" ? s.ar : s.en}
                   </span>
                 </div>
                 {i < STEPS.length - 1 && (
-                  <span className="flex-1 h-px bg-ivory/15 mx-3 min-w-[16px]" />
+                  <span className="flex-1 h-px bg-obsidian/12 mx-3 min-w-[16px]" />
                 )}
               </React.Fragment>
             );
@@ -305,7 +305,7 @@ export default function CheckoutPage() {
           <div className="lg:col-span-2">
             <p className="eyebrow text-crimson-light mb-4">{c.step}</p>
             <h1
-              className="display text-4xl sm:text-5xl text-ivory mb-10"
+              className="display text-4xl sm:text-5xl text-obsidian mb-10"
               style={{ fontWeight: 700 }}
             >
               {c.heading}
@@ -345,12 +345,12 @@ export default function CheckoutPage() {
                   autoComplete="tel"
                   dir="ltr"
                 />
-                <p className="font-body text-xs text-ivory/40 mt-2">{c.phoneHint}</p>
+                <p className="font-body text-xs text-obsidian/40 mt-2">{c.phoneHint}</p>
               </div>
 
               {/* Delivery address */}
               <div className="pt-2">
-                <h2 className="display text-xl text-ivory mb-5" style={{ fontWeight: 500 }}>
+                <h2 className="display text-xl text-obsidian mb-5" style={{ fontWeight: 500 }}>
                   {c.addressHeading}
                 </h2>
                 <div className="flex flex-col gap-7">
@@ -373,7 +373,7 @@ export default function CheckoutPage() {
 
               {/* Payment method */}
               <div className="pt-2">
-                <h2 className="display text-xl text-ivory mb-5" style={{ fontWeight: 500 }}>
+                <h2 className="display text-xl text-obsidian mb-5" style={{ fontWeight: 500 }}>
                   {c.paymentHeading} <span className="text-crimson-light">*</span>
                 </h2>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -395,10 +395,10 @@ export default function CheckoutPage() {
 
                 {/* Visa / card details — shown only when card is selected */}
                 {payment === "visa" && (
-                  <div className="mt-5 rounded-xl border border-ivory/12 bg-[#15100F] p-5 sm:p-6">
+                  <div className="mt-5 rounded-xl border border-obsidian/12 bg-[#FBFBF9] p-5 sm:p-6">
                     <div className="flex items-center justify-between mb-5">
-                      <h3 className="eyebrow text-[10px] text-ivory/60">{c.cardHeading}</h3>
-                      <span className="text-ivory/40">
+                      <h3 className="eyebrow text-[10px] text-obsidian/60">{c.cardHeading}</h3>
+                      <span className="text-obsidian/40">
                         <CardIcon />
                       </span>
                     </div>
@@ -440,7 +440,7 @@ export default function CheckoutPage() {
                         />
                       </div>
                     </div>
-                    <p className="font-body text-[11px] text-ivory/35 mt-4 flex items-center gap-1.5">
+                    <p className="font-body text-[11px] text-obsidian/35 mt-4 flex items-center gap-1.5">
                       <LockIcon />
                       {c.cardSecure}
                     </p>
@@ -466,8 +466,8 @@ export default function CheckoutPage() {
 
           {/* Order summary */}
           <div className="lg:col-span-1">
-            <div className="bg-[#15100F] border border-ivory/12 rounded-2xl p-7 sticky top-28">
-              <h3 className="display text-xl text-ivory mb-6" style={{ fontWeight: 500 }}>
+            <div className="bg-[#FBFBF9] border border-obsidian/12 rounded-2xl p-7 sticky top-28">
+              <h3 className="display text-xl text-obsidian mb-6" style={{ fontWeight: 500 }}>
                 {c.summary}
               </h3>
 
@@ -479,10 +479,10 @@ export default function CheckoutPage() {
                     className="flex items-center gap-3"
                   >
                     <div
-                      className="relative w-12 h-12 flex-shrink-0 rounded-lg border border-ivory/8 overflow-hidden"
+                      className="relative w-12 h-12 flex-shrink-0 rounded-lg border border-obsidian/8 overflow-hidden"
                       style={{
                         background:
-                          "radial-gradient(ellipse at 50% 35%, rgba(178,58,68,0.18) 0%, transparent 65%), #100B0B",
+                          "radial-gradient(ellipse at 50% 35%, rgba(154,37,49,0.18) 0%, transparent 65%), #FBFBF9",
                       }}
                     >
                       <Image
@@ -493,40 +493,40 @@ export default function CheckoutPage() {
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="product-name text-sm text-ivory leading-tight truncate" lang={lang}>
+                      <p className="product-name text-sm text-obsidian leading-tight truncate" lang={lang}>
                         {name(item.product)}
                       </p>
-                      <p className="font-body text-[11px] text-ivory/40 mt-0.5">
+                      <p className="font-body text-[11px] text-obsidian/40 mt-0.5">
                         {item.selectedSize} · {item.quantity} ×{" "}
                         {item.product.price.toLocaleString()}
                       </p>
                     </div>
-                    <span className="font-body text-xs text-ivory/80 whitespace-nowrap">
+                    <span className="font-body text-xs text-obsidian/80 whitespace-nowrap">
                       {(item.product.price * item.quantity).toLocaleString()}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="w-full h-px bg-ivory/15 mb-5" />
+              <div className="w-full h-px bg-obsidian/12 mb-5" />
 
               <div className="flex justify-between items-center mb-3">
-                <span className="text-sm font-body text-ivory/50">{c.subtotal}</span>
-                <span className="font-body text-sm text-ivory">
+                <span className="text-sm font-body text-obsidian/50">{c.subtotal}</span>
+                <span className="font-body text-sm text-obsidian">
                   {totalPrice.toLocaleString()} {c.egp}
                 </span>
               </div>
               <div className="flex justify-between items-center mb-6">
-                <span className="text-sm font-body text-ivory/50">{c.shipping}</span>
-                <span className="font-body text-sm text-ivory/50 italic">
+                <span className="text-sm font-body text-obsidian/50">{c.shipping}</span>
+                <span className="font-body text-sm text-obsidian/50 italic">
                   {c.shippingCalc}
                 </span>
               </div>
 
-              <div className="w-full h-px bg-ivory/15 mb-5" />
+              <div className="w-full h-px bg-obsidian/12 mb-5" />
 
               <div className="flex justify-between items-center">
-                <span className="font-body font-medium text-ivory tracking-wider text-sm uppercase">
+                <span className="font-body font-medium text-obsidian tracking-wider text-sm uppercase">
                   {c.total}
                 </span>
                 <span
@@ -534,7 +534,7 @@ export default function CheckoutPage() {
                   style={{ fontFamily: "var(--font-cinzel)" }}
                 >
                   {totalPrice.toLocaleString()}
-                  <span className="text-xs font-body text-ivory/50 ms-1">{c.egp}</span>
+                  <span className="text-xs font-body text-obsidian/50 ms-1">{c.egp}</span>
                 </span>
               </div>
             </div>
@@ -566,7 +566,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="eyebrow text-[10px] text-ivory/55 mb-3 block">
+      <span className="eyebrow text-[10px] text-obsidian/55 mb-3 block">
         {label} <span className="text-crimson-light">*</span>
       </span>
       <input
@@ -577,7 +577,7 @@ function Field({
         autoComplete={autoComplete}
         dir={dir}
         inputMode={inputMode}
-        className="w-full bg-[#15100F] border border-ivory/12 rounded-xl px-4 py-3.5 text-sm font-body text-ivory placeholder-ivory/25 focus:outline-none focus:border-crimson transition-colors"
+        className="w-full bg-[#FBFBF9] border border-obsidian/12 rounded-xl px-4 py-3.5 text-sm font-body text-obsidian placeholder-obsidian/25 focus:outline-none focus:border-crimson transition-colors"
       />
     </label>
   );
@@ -604,17 +604,17 @@ function PaymentOption({
       className={`flex items-start gap-4 text-start rounded-xl border p-5 transition-all duration-300 ${
         selected
           ? "border-crimson bg-crimson/10"
-          : "border-ivory/12 bg-[#15100F] hover:border-ivory/30"
+          : "border-obsidian/12 bg-[#FBFBF9] hover:border-obsidian/30"
       }`}
     >
-      <span className={selected ? "text-crimson-light" : "text-ivory/45"}>{icon}</span>
+      <span className={selected ? "text-crimson-light" : "text-obsidian/45"}>{icon}</span>
       <span className="flex-1">
-        <span className="font-body text-sm text-ivory block mb-1">{title}</span>
-        <span className="font-body text-xs text-ivory/45 leading-relaxed block">{desc}</span>
+        <span className="font-body text-sm text-obsidian block mb-1">{title}</span>
+        <span className="font-body text-xs text-obsidian/45 leading-relaxed block">{desc}</span>
       </span>
       <span
         className={`mt-0.5 flex items-center justify-center w-5 h-5 rounded-full border flex-shrink-0 ${
-          selected ? "border-crimson bg-crimson" : "border-ivory/30"
+          selected ? "border-crimson bg-crimson" : "border-obsidian/30"
         }`}
       >
         {selected && (

@@ -15,13 +15,13 @@ export default function CartPage() {
       <div className="page-transition pt-32 pb-24 min-h-screen bg-noir flex items-center justify-center">
         <div className="text-center max-w-sm mx-auto px-4">
           <div className="flex justify-center mb-8">
-            <Emblem size={48} className="text-ivory/20" />
+            <Emblem size={48} className="text-obsidian/20" />
           </div>
 
-          <h1 className="display text-4xl sm:text-5xl text-ivory mb-5" style={{ fontWeight: 500 }}>
+          <h1 className="display text-4xl sm:text-5xl text-obsidian mb-5" style={{ fontWeight: 500 }}>
             {t.cart.empty}
           </h1>
-          <p className="accent-serif text-ivory/55 text-lg leading-relaxed mb-10">
+          <p className="accent-serif text-obsidian/55 text-lg leading-relaxed mb-10">
             {t.cart.emptyDesc}
           </p>
           <Link href="/products" className="btn-pill">
@@ -36,9 +36,9 @@ export default function CartPage() {
     <div className="page-transition pt-24 pb-24 min-h-screen bg-noir" dir={dir}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-12 mt-4 border-b border-ivory/12 pb-8">
+        <div className="mb-12 mt-4 border-b border-obsidian/12 pb-8">
           <p className="eyebrow text-crimson-light mb-4">{t.cart.yourOrder}</p>
-          <h1 className="display text-5xl sm:text-6xl text-ivory" style={{ fontWeight: 700 }}>
+          <h1 className="display text-5xl sm:text-6xl text-obsidian" style={{ fontWeight: 700 }}>
             {t.cart.title}
           </h1>
         </div>
@@ -56,8 +56,8 @@ export default function CartPage() {
 
           {/* Summary */}
           <div className="lg:col-span-1">
-            <div className="bg-[#15100F] border border-ivory/12 rounded-2xl p-8 sticky top-28">
-              <h3 className="display text-2xl text-ivory mb-6" style={{ fontWeight: 500 }}>
+            <div className="bg-[#FBFBF9] border border-obsidian/12 rounded-2xl p-8 sticky top-28">
+              <h3 className="display text-2xl text-obsidian mb-6" style={{ fontWeight: 500 }}>
                 {t.cart.orderSummary}
               </h3>
 
@@ -71,10 +71,10 @@ export default function CartPage() {
                       key={`${item.product.id}-${item.selectedSize}`}
                       className="flex justify-between items-center"
                     >
-                      <span className="text-xs font-body text-ivory/60 flex-1 truncate">
+                      <span className="text-xs font-body text-obsidian/60 flex-1 truncate">
                         {name} ({item.selectedSize}) x{item.quantity}
                       </span>
-                      <span className="text-xs font-body text-ivory/80 ms-2">
+                      <span className="text-xs font-body text-obsidian/80 ms-2">
                         {(item.product.price * item.quantity).toLocaleString()}
                       </span>
                     </div>
@@ -83,21 +83,21 @@ export default function CartPage() {
               </div>
 
               {/* Divider */}
-              <div className="w-full h-px bg-ivory/15 mb-6" />
+              <div className="w-full h-px bg-obsidian/12 mb-6" />
 
               {/* Subtotal */}
               <div className="flex justify-between items-center mb-3">
-                <span className="text-sm font-body text-ivory/50 tracking-wider">
+                <span className="text-sm font-body text-obsidian/50 tracking-wider">
                   {t.cart.subtotal}
                 </span>
-                <span className="font-body text-sm text-ivory">
+                <span className="font-body text-sm text-obsidian">
                   {totalPrice.toLocaleString()} {t.details.inEgp}
                 </span>
               </div>
 
               {/* Total */}
               <div className="flex justify-between items-center mb-8">
-                <span className="font-body font-medium text-ivory tracking-wider text-sm uppercase">
+                <span className="font-body font-medium text-obsidian tracking-wider text-sm uppercase">
                   {t.cart.total}
                 </span>
                 <span
@@ -105,7 +105,7 @@ export default function CartPage() {
                   style={{ fontFamily: "var(--font-cinzel)" }}
                 >
                   {totalPrice.toLocaleString()}
-                  <span className="text-sm font-body text-ivory/50 ms-1">
+                  <span className="text-sm font-body text-obsidian/50 ms-1">
                     {t.details.inEgp}
                   </span>
                 </span>

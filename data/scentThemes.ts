@@ -66,17 +66,17 @@ const LAVENDER: ScentTheme = {
   key: "lavender",
   label: { en: "Lavender", ar: "خزامى" },
   headline: { en: "Lavande", ar: "خزامى" },
-  accentColor: "#9B7BD4",
-  accentSoft: "#C8B4E8",
-  glowColor: "rgba(155, 123, 212, 0.55)",
-  fieldColor: "rgba(120, 92, 178, 0.30)",
+  accentColor: "#B79271",
+  accentSoft: "#D8C3AC",
+  glowColor: "rgba(183, 146, 113, 0.50)",
+  fieldColor: "rgba(154, 122, 92, 0.28)",
   botanicals: [
     { src: "/botanicals/lavender-sprig.svg", role: "tall", alt: "Lavender sprig" },
     { src: "/botanicals/lavender-sprig-soft.svg", role: "tall", alt: "Soft lavender sprig" },
     { src: "/botanicals/lavender-leaf.svg", role: "accent", alt: "Lavender leaf" },
     { src: "/botanicals/lavender-petal.svg", role: "petal", alt: "Lavender petal" },
   ],
-  particle: { type: "petal", color: "#C8B4E8" },
+  particle: { type: "petal", color: "#D8C3AC" },
 };
 
 // --- Stubs: structured as data, drop in their own assets later -----------
@@ -87,16 +87,16 @@ const ROSE: ScentTheme = {
   key: "rose",
   label: { en: "Rose", ar: "ورد" },
   headline: { en: "Rosé", ar: "ورد" },
-  accentColor: "#C26A78",
-  accentSoft: "#E8B9C2",
-  glowColor: "rgba(194, 106, 120, 0.55)",
-  fieldColor: "rgba(160, 60, 76, 0.30)",
+  accentColor: "#9A2531",
+  accentSoft: "#C88F94",
+  glowColor: "rgba(154, 37, 49, 0.52)",
+  fieldColor: "rgba(113, 14, 23, 0.28)",
   botanicals: [
     { src: "/botanicals/lavender-sprig.svg", role: "tall", alt: "Rose stem" }, // TODO: rose assets
     { src: "/botanicals/lavender-leaf.svg", role: "accent", alt: "Rose leaf" },
     { src: "/botanicals/lavender-petal.svg", role: "petal", alt: "Rose petal" },
   ],
-  particle: { type: "petal", color: "#E8B9C2" },
+  particle: { type: "petal", color: "#C88F94" },
 };
 
 const WOOD: ScentTheme = {
@@ -105,61 +105,61 @@ const WOOD: ScentTheme = {
   headline: { en: "Boisé", ar: "خشب" },
   // Tuned to the Asturi Wood bottle: amber/honey glass (#834f09), gold frame,
   // wood-brown cap, champagne label.
-  accentColor: "#C2922F",
-  accentSoft: "#E6C88A",
-  glowColor: "rgba(176, 120, 40, 0.50)",
-  fieldColor: "rgba(150, 95, 35, 0.30)",
+  accentColor: "#9A7A5C",
+  accentSoft: "#C9A886",
+  glowColor: "rgba(154, 122, 92, 0.50)",
+  fieldColor: "rgba(120, 95, 70, 0.30)",
   botanicals: [
     { src: "/botanicals/wood-sandalwood.png", role: "tall", alt: "Sandalwood with resin" },
     { src: "/botanicals/wood-oud.png", role: "accent", alt: "Oud wood" },
     { src: "/botanicals/wood-leaf.svg", role: "petal", alt: "Drifting leaf" },
   ],
-  particle: { type: "dust", color: "#E0C28A" },
+  particle: { type: "dust", color: "#C9A886" },
 };
 
 const AMBER: ScentTheme = {
   key: "amber",
   label: { en: "Amber", ar: "عنبر" },
   headline: { en: "Ambré", ar: "عنبر" },
-  accentColor: "#C28A3E",
-  accentSoft: "#E7C588",
-  glowColor: "rgba(194, 138, 62, 0.52)",
-  fieldColor: "rgba(168, 104, 40, 0.32)",
+  accentColor: "#B79271",
+  accentSoft: "#D8C3AC",
+  glowColor: "rgba(183, 146, 113, 0.52)",
+  fieldColor: "rgba(154, 122, 92, 0.30)",
   botanicals: [
     { src: "/botanicals/lavender-leaf.svg", role: "tall", alt: "Amber botanical" }, // TODO
     { src: "/botanicals/lavender-petal.svg", role: "petal", alt: "Amber mote" },
   ],
-  particle: { type: "dust", color: "#E7C588" },
+  particle: { type: "dust", color: "#D8C3AC" },
 };
 
 const MUSK: ScentTheme = {
   key: "musk",
   label: { en: "Musk", ar: "مسك" },
   headline: { en: "Musc", ar: "مسك" },
-  accentColor: "#C9A98A",
-  accentSoft: "#EAD9C2",
-  glowColor: "rgba(201, 169, 138, 0.50)",
+  accentColor: "#B79271",
+  accentSoft: "#D9C4AD",
+  glowColor: "rgba(183,146,113, 0.50)",
   fieldColor: "rgba(160, 130, 100, 0.30)",
   botanicals: [
     { src: "/botanicals/lavender-sprig-soft.svg", role: "tall", alt: "Soft botanical" }, // TODO
     { src: "/botanicals/lavender-petal.svg", role: "petal", alt: "Powder mote" },
   ],
-  particle: { type: "dust", color: "#EAD9C2" },
+  particle: { type: "dust", color: "#D9C4AD" },
 };
 
 const CITRUS: ScentTheme = {
   key: "citrus",
   label: { en: "Citrus", ar: "حمضيات" },
   headline: { en: "Agrume", ar: "حمضيات" },
-  accentColor: "#9FB45E",
-  accentSoft: "#D4E08E",
-  glowColor: "rgba(159, 180, 94, 0.50)",
-  fieldColor: "rgba(120, 150, 70, 0.30)",
+  accentColor: "#C9A886",
+  accentSoft: "#E4D5C0",
+  glowColor: "rgba(183, 146, 113, 0.45)",
+  fieldColor: "rgba(154, 122, 92, 0.26)",
   botanicals: [
     { src: "/botanicals/lavender-leaf.svg", role: "tall", alt: "Citrus leaf" }, // TODO
     { src: "/botanicals/lavender-petal.svg", role: "petal", alt: "Citrus petal" },
   ],
-  particle: { type: "leaf", color: "#D4E08E" },
+  particle: { type: "leaf", color: "#E4D5C0" },
 };
 
 // --- Rouge: L'Amour Rouge, end-to-end with real scent-note photos ---------
@@ -169,10 +169,10 @@ const ROUGE: ScentTheme = {
   key: "rouge",
   label: { en: "Rouge", ar: "روج" },
   headline: { en: "Rouge", ar: "روج" },
-  accentColor: "#B11B2B",
-  accentSoft: "#E6C88A",
-  glowColor: "rgba(178, 27, 43, 0.50)",
-  fieldColor: "rgba(150, 20, 35, 0.30)",
+  accentColor: "#9A2531",
+  accentSoft: "#B79271",
+  glowColor: "rgba(154, 37, 49, 0.52)",
+  fieldColor: "rgba(113, 14, 23, 0.30)",
   // Framing order (non-petal) maps 1:1 to the hero's placement slots, so every
   // photo appears exactly once. Petal is used for the drifting particles.
   botanicals: [
@@ -185,7 +185,7 @@ const ROUGE: ScentTheme = {
     { src: "/botanicals/rouge-box.png", role: "accent", alt: "L'Amour Rouge case" },
     { src: "/botanicals/rouge-petal.svg", role: "petal", alt: "Rose petal" },
   ],
-  particle: { type: "petal", color: "#D9455C" },
+  particle: { type: "petal", color: "#9A2531" },
 };
 
 export const scentThemes: Record<ScentKey, ScentTheme> = {
