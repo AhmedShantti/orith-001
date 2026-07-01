@@ -46,7 +46,7 @@ export default function ProductDetailsPage() {
     return (
       <div className="pt-32 pb-24 min-h-screen bg-noir flex flex-col items-center justify-center gap-5">
         <Emblem size={40} className="text-crimson-light animate-pulse" />
-        <p className="eyebrow text-[10px] text-ivory/40">{t.details.loading}</p>
+        <p className="eyebrow text-[10px] text-obsidian/40">{t.details.loading}</p>
       </div>
     );
   }
@@ -55,7 +55,7 @@ export default function ProductDetailsPage() {
     return (
       <div className="pt-32 pb-24 min-h-screen bg-noir flex items-center justify-center">
         <div className="text-center">
-          <p className="font-display text-3xl font-light text-ivory/40" style={{ fontFamily: "var(--font-cinzel)" }}>
+          <p className="font-display text-3xl font-light text-obsidian/40" style={{ fontFamily: "var(--font-cinzel)" }}>
             {t.details.notFound}
           </p>
           <Link href="/products" className="mt-6 inline-block text-crimson-light text-sm tracking-widest uppercase font-body hover:underline">
@@ -107,7 +107,7 @@ export default function ProductDetailsPage() {
         {/* Back */}
         <Link
           href="/products"
-          className="inline-flex items-center gap-2 text-xs tracking-widest uppercase font-body text-ivory/50 hover:text-crimson-light transition-colors mb-12 mt-8"
+          className="inline-flex items-center gap-2 text-xs tracking-widest uppercase font-body text-obsidian/50 hover:text-crimson-light transition-colors mb-12 mt-8"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -120,10 +120,10 @@ export default function ProductDetailsPage() {
           {/* Image */}
           <div className="relative">
             <div
-              className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-ivory/10 flex items-center justify-center"
-              style={{ background: "radial-gradient(ellipse at 50% 30%, rgba(178,58,68,0.28) 0%, transparent 60%), #100B0B" }}
+              className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-obsidian/10 flex items-center justify-center"
+              style={{ background: "radial-gradient(ellipse at 50% 30%, rgba(154,37,49,0.28) 0%, transparent 60%), #FBFBF9" }}
             >
-              <div className="absolute inset-5 border border-ivory/10 rounded-xl pointer-events-none" />
+              <div className="absolute inset-5 border border-obsidian/10 rounded-xl pointer-events-none" />
               <Image
                 src={product.image}
                 alt={name}
@@ -139,7 +139,7 @@ export default function ProductDetailsPage() {
                    product.badge === "limited" ? t.badges.limited : t.badges.offer}
                 </div>
               )}
-              <Emblem size={22} className="absolute bottom-5 right-5 text-ivory/25" />
+              <Emblem size={22} className="absolute bottom-5 right-5 text-obsidian/25" />
             </div>
           </div>
 
@@ -151,7 +151,7 @@ export default function ProductDetailsPage() {
             </p>
 
             {/* Name */}
-            <h1 className="product-name text-4xl sm:text-5xl lg:text-6xl text-ivory leading-tight mb-6" lang={lang}>
+            <h1 className="product-name text-4xl sm:text-5xl lg:text-6xl text-obsidian leading-tight mb-6" lang={lang}>
               {name}
             </h1>
 
@@ -163,11 +163,11 @@ export default function ProductDetailsPage() {
               >
                 {product.price.toLocaleString()}
               </span>
-              <span className="font-body text-lg text-ivory/50">
+              <span className="font-body text-lg text-obsidian/50">
                 {t.details.inEgp}
               </span>
               {product.originalPrice && (
-                <span className="font-body text-xl text-ivory/30 line-through">
+                <span className="font-body text-xl text-obsidian/30 line-through">
                   {product.originalPrice.toLocaleString()}
                 </span>
               )}
@@ -178,14 +178,14 @@ export default function ProductDetailsPage() {
 
             {/* Description */}
             {desc && (
-              <p className="font-body text-ivory/65 leading-relaxed text-base mb-10">
+              <p className="font-body text-obsidian/65 leading-relaxed text-base mb-10">
                 {desc}
               </p>
             )}
 
             {/* Size selector */}
             <div className="mb-8">
-              <p className="text-xs tracking-[0.3em] uppercase font-body text-ivory/50 mb-3">
+              <p className="text-xs tracking-[0.3em] uppercase font-body text-obsidian/50 mb-3">
                 {t.products.size}
               </p>
               <div className="flex gap-3 flex-wrap">
@@ -196,7 +196,7 @@ export default function ProductDetailsPage() {
                     className={`px-7 py-3.5 eyebrow text-[10px] rounded-full border transition-all duration-300 ${
                       selectedSize === size
                         ? "border-crimson bg-crimson text-ivory"
-                        : "border-ivory/20 text-ivory/60 hover:border-crimson-light hover:text-crimson-light"
+                        : "border-obsidian/20 text-obsidian/60 hover:border-crimson-light hover:text-crimson-light"
                     }`}
                   >
                     {size}
@@ -207,7 +207,7 @@ export default function ProductDetailsPage() {
 
             {/* Add to cart */}
             <button onClick={handleAdd} className="w-full mb-4">
-              <span className={`btn-pill w-full !py-4 ${added ? "!bg-obsidian !border-obsidian" : ""}`}>
+              <span className={`btn-pill w-full !py-4 ${added ? "!bg-crimson-dark !border-crimson-dark" : ""}`}>
                 {added ? `✓ ${t.details.added}` : t.products.addToCart}
               </span>
             </button>
@@ -231,7 +231,7 @@ export default function ProductDetailsPage() {
                     return (
                       <div
                         key={`${note.src ?? note.labelEn}-${i}`}
-                        className="group/note bg-[#15100F] border border-ivory/10 rounded-xl p-3 text-center transition-colors hover:border-crimson/40"
+                        className="group/note bg-[#FBFBF9] border border-obsidian/10 rounded-xl p-3 text-center transition-colors hover:border-crimson/40"
                       >
                         <div className="relative aspect-square mb-2 flex items-center justify-center">
                           {note.src ? (
@@ -249,7 +249,7 @@ export default function ProductDetailsPage() {
                             />
                           )}
                         </div>
-                        <p className="text-[11px] font-body text-ivory/70 leading-tight">
+                        <p className="text-[11px] font-body text-obsidian/70 leading-tight">
                           {label}
                         </p>
                       </div>
@@ -278,12 +278,12 @@ export default function ProductDetailsPage() {
                 <Link key={p.id} href={`/products/${p.id}`} className="group tile-dark block">
                   <div
                     className="relative aspect-[4/5] overflow-hidden flex items-center justify-center"
-                    style={{ background: "radial-gradient(ellipse at 50% 35%, rgba(178,58,68,0.18) 0%, transparent 60%), #100B0B" }}
+                    style={{ background: "radial-gradient(ellipse at 50% 35%, rgba(154,37,49,0.18) 0%, transparent 60%), #FBFBF9" }}
                   >
                     <Image src={p.image} alt={lang === "ar" ? p.nameAr : p.nameEn} fill className="tile-img object-contain p-8" />
                   </div>
                   <div className="p-5">
-                    <h4 className="product-name text-xl text-ivory group-hover:text-crimson-light transition-colors" lang={lang}>
+                    <h4 className="product-name text-xl text-obsidian group-hover:text-crimson-light transition-colors" lang={lang}>
                       {lang === "ar" ? p.nameAr : p.nameEn}
                     </h4>
                     <p className="display text-lg text-sand mt-1" style={{ fontWeight: 500 }}>

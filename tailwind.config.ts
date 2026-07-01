@@ -13,32 +13,32 @@ const config: Config = {
         // Soft Pearl, Obsidian Black. The legacy "gold" token now maps to
         // Crimson Depth so every existing accent reskins to the new brand.
         gold: {
-          DEFAULT: "#8E1B26",
-          light: "#B23A44",
-          dark: "#5A0E16",
-          pale: "#F4E5E4",
+          DEFAULT: "#710E17",
+          light: "#9A2531",
+          dark: "#4A0910",
+          pale: "#F0E2E1",
         },
         crimson: {
-          DEFAULT: "#8E1B26",
-          light: "#B23A44",
-          dark: "#5A0E16",
-          deep: "#3E0810",
-          pale: "#F4E5E4",
+          DEFAULT: "#710E17",
+          light: "#9A2531",
+          dark: "#4A0910",
+          deep: "#2C060B",
+          pale: "#F0E2E1",
         },
         sand: {
-          DEFAULT: "#C9A98A",
-          light: "#E7D8C4",
-          dark: "#A98A6B",
+          DEFAULT: "#B79271",
+          light: "#D8C3AC",
+          dark: "#9A7A5C",
         },
-        champagne: "#EAD9C2",
-        beige: "#F0E8DC",
+        champagne: "#D9C4AD",
+        beige: "#EDE6DA",
         rose: {
           DEFAULT: "#D9BDB8",
           deep: "#8E3B36",
           pale: "#F2E8E5",
         },
-        obsidian: "#0C0B0A",
-        ivory: "#F6F2EB",
+        obsidian: "#151415",
+        ivory: "#F6F6F3",
       },
       fontFamily: {
         display: ["var(--font-cinzel)", "Georgia", "serif"],
@@ -76,11 +76,11 @@ const config: Config = {
       },
       backgroundImage: {
         "gold-gradient":
-          "linear-gradient(135deg, #8E1B26 0%, #B23A44 50%, #5A0E16 100%)",
+          "linear-gradient(135deg, #710E17 0%, #9A2531 50%, #4A0910 100%)",
         "luxury-gradient":
-          "linear-gradient(135deg, #F6F2EB 0%, #F0E8DC 50%, #EAD9C2 100%)",
+          "linear-gradient(135deg, #F6F6F3 0%, #EDE6DA 50%, #D9C4AD 100%)",
         "hero-gradient":
-          "linear-gradient(to bottom right, #F6F2EB, #F0E8DC, #EAD9C2)",
+          "linear-gradient(to bottom right, #F6F6F3, #EDE6DA, #D9C4AD)",
       },
       boxShadow: {
         luxury: "0 8px 40px rgba(142,27,38,0.15)",

@@ -4,9 +4,9 @@ import { CartProvider } from "@/context/CartContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 
 export const metadata: Metadata = {
-  title: "ORITH — Maison de Parfum",
+  title: "ORITH Parfum",
   description:
-    "ORITH — Maison de Parfum, est. 1995. Timeless by design, defined by essence. Extrait de Parfum, crafted with precision.",
+    "ORITH Parfum, est. 1995. Timeless by design, defined by essence. Extrait de Parfum, crafted with precision.",
   keywords: "orith, maison de parfum, extrait de parfum, luxury perfume, oud, fragrance",
 };
 

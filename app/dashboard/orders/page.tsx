@@ -340,7 +340,7 @@ export default function OrdersPage() {
           <p className="font-body text-sm text-obsidian/40">{d.orders.useForm}</p>
         </div>
       ) : (
-        <div className="border border-obsidian/10 rounded-2xl overflow-hidden shadow-[0_2px_24px_rgba(12,11,10,0.04)] overflow-x-auto">
+        <div className="border border-obsidian/10 rounded-2xl overflow-hidden shadow-[0_2px_24px_rgba(21,20,21,0.04)] overflow-x-auto">
           <table className="w-full min-w-[820px]">
             <thead>
               <tr className="bg-obsidian/[0.03] border-b border-obsidian/10">
@@ -480,24 +480,24 @@ function OrderDetail({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg max-h-[88vh] overflow-y-auto bg-ivory rounded-2xl shadow-[0_30px_80px_rgba(12,11,10,0.4)] border border-obsidian/10"
+        className="relative w-full max-w-lg max-h-[88vh] overflow-y-auto bg-ivory rounded-2xl shadow-[0_30px_80px_rgba(21,20,21,0.4)] border border-obsidian/10"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="sticky top-0 bg-obsidian text-ivory px-7 py-6 flex items-start justify-between gap-4">
+        <div className="sticky top-0 bg-ivory text-obsidian px-7 py-6 flex items-start justify-between gap-4">
           <div>
             <p className="eyebrow text-[9px] text-crimson-light mb-2">{d.od.title}</p>
-            <h3 className="display text-2xl text-ivory" style={{ fontWeight: 500 }}>
+            <h3 className="display text-2xl text-obsidian" style={{ fontWeight: 500 }}>
               {o.customerName}
             </h3>
-            <p className="font-body text-[11px] text-ivory/45 mt-1.5" dir="ltr">
+            <p className="font-body text-[11px] text-obsidian/45 mt-1.5" dir="ltr">
               {d.od.reference} {o.id} · {date} {time}
             </p>
           </div>
           <button
             onClick={onClose}
             aria-label={d.od.close}
-            className="text-ivory/60 hover:text-ivory transition-colors shrink-0"
+            className="text-obsidian/60 hover:text-obsidian transition-colors shrink-0"
           >
             <CloseIcon size={20} />
           </button>
@@ -667,7 +667,7 @@ function StatusSelect({
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
           <div
             role="listbox"
-            className="fixed z-50 min-w-[170px] bg-ivory border border-obsidian/12 rounded-xl shadow-[0_16px_44px_rgba(12,11,10,0.2)] p-1.5"
+            className="fixed z-50 min-w-[170px] bg-ivory border border-obsidian/12 rounded-xl shadow-[0_16px_44px_rgba(21,20,21,0.2)] p-1.5"
             style={{ top: coords.top, left: coords.left }}
           >
             {STATUSES.map((s) => {

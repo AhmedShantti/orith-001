@@ -43,7 +43,7 @@ export default function OfferCard({ offer }: OfferCardProps) {
 
         <div
           className="relative overflow-hidden aspect-[4/5] flex items-center justify-center"
-          style={{ background: "radial-gradient(ellipse at 50% 35%, rgba(178,58,68,0.18) 0%, transparent 60%), #100B0B" }}
+          style={{ background: "radial-gradient(ellipse at 50% 35%, rgba(154,37,49,0.18) 0%, transparent 60%), #FBFBF9" }}
         >
           <Image src={product.image} alt={name} fill className="tile-img object-contain p-8" />
         </div>
@@ -52,7 +52,7 @@ export default function OfferCard({ offer }: OfferCardProps) {
       <div className="flex flex-col flex-1 px-5 pt-5 pb-5">
         <p className="eyebrow text-crimson-light text-[9px] mb-2">{categoryLabel}</p>
         <Link href={`/products/${product.id}`}>
-          <h3 className="product-name text-xl text-ivory leading-tight hover:text-crimson-light transition-colors" lang={lang}>
+          <h3 className="product-name text-xl text-obsidian leading-tight hover:text-crimson-light transition-colors" lang={lang}>
             {name}
           </h3>
         </Link>
@@ -60,19 +60,19 @@ export default function OfferCard({ offer }: OfferCardProps) {
         <div className="mt-3 flex items-baseline gap-3">
           <span className="display text-xl text-sand" style={{ fontWeight: 500 }}>
             {product.price.toLocaleString()}
-            <span className="font-body text-[11px] text-ivory/40 ms-1.5 tracking-widest">
+            <span className="font-body text-[11px] text-obsidian/40 ms-1.5 tracking-widest">
               {t.details.inEgp}
             </span>
           </span>
           {product.originalPrice && (
-            <span className="font-body text-sm text-ivory/30 line-through">
+            <span className="font-body text-sm text-obsidian/30 line-through">
               {product.originalPrice.toLocaleString()}
             </span>
           )}
         </div>
 
         <button onClick={handleAdd} className="mt-auto pt-5 w-full">
-          <span className={`btn-pill w-full !py-3 !text-[10px] ${added ? "!bg-obsidian !border-obsidian" : ""}`}>
+          <span className={`btn-pill w-full !py-3 !text-[10px] ${added ? "!bg-crimson-dark !border-crimson-dark" : ""}`}>
             {added ? "✓ " + t.products.addToCart : t.products.addToCart}
           </span>
         </button>

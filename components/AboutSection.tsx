@@ -21,7 +21,7 @@ export default function AboutSection() {
         <div>
           <Reveal>
             <h2
-              className="display text-ivory text-5xl sm:text-6xl lg:text-7xl mb-8"
+              className="display text-obsidian text-5xl sm:text-6xl lg:text-7xl mb-8"
               style={{ fontWeight: 700, lineHeight: 0.95 }}
             >
               {lang === "ar" ? (
@@ -33,7 +33,7 @@ export default function AboutSection() {
           </Reveal>
           <Reveal delay={1}>
             {lang === "ar" ? (
-              <div className="font-body text-ivory/55 text-base leading-relaxed max-w-md mb-9 space-y-4">
+              <div className="font-body text-obsidian/55 text-base leading-relaxed max-w-md mb-9 space-y-4">
                 <p>
                   وُلدت أوريث من القوة الهادئة التي تحملها البصمة الخاصة. ذلك
                   العطر الذي يبقى في الذاكرة. ذلك المنتج الذي تعود إليه دائمًا.
@@ -56,7 +56,7 @@ export default function AboutSection() {
                 </p>
               </div>
             ) : (
-              <div className="font-body text-ivory/55 text-base leading-relaxed max-w-md mb-9 space-y-4">
+              <div className="font-body text-obsidian/55 text-base leading-relaxed max-w-md mb-9 space-y-4">
                 <p>
                   ORITH was inspired by the quiet power of a signature. That one
                   scent people remember. That one product you keep coming back
@@ -95,10 +95,10 @@ export default function AboutSection() {
             className="relative aspect-[4/5] rounded-2xl overflow-hidden flex items-center justify-center"
             style={{
               background:
-                "radial-gradient(ellipse at 35% 25%, rgba(178,58,68,0.7) 0%, transparent 55%), radial-gradient(ellipse at 75% 85%, rgba(62,8,16,0.95) 0%, transparent 60%), linear-gradient(135deg, #5A0E16 0%, #3E0810 55%, #0C0B0A 100%)",
+                "radial-gradient(ellipse at 35% 25%, rgba(154,37,49,0.7) 0%, transparent 55%), radial-gradient(ellipse at 75% 85%, rgba(44,6,11,0.95) 0%, transparent 60%), linear-gradient(135deg, #4A0910 0%, #2C060B 55%, #FBFBF9 100%)",
             }}
           >
-            <div className="absolute inset-6 border border-ivory/10 rounded-xl pointer-events-none" />
+            <div className="absolute inset-6 border border-ivory/15 rounded-xl pointer-events-none" />
             <Image
               src={SIGNATURE.image}
               alt={name}

@@ -175,7 +175,7 @@ function Botanical({
           alt=""
           aria-hidden="true"
           draggable={false}
-          loading="lazy"
+          loading="eager"
           decoding="async"
           className="h-full w-auto select-none"
           style={p.flip ? { transform: "scaleX(-1)" } : undefined}
@@ -257,12 +257,13 @@ export default function ScentHero({ product }: { product?: Product }) {
   const motionOn = mounted && !reduce;
   const name = lang === "ar" ? featured.nameAr : featured.nameEn;
 
-  // Narrow viewports (≤1024px) use the compact layout; phones (≤640px) drop to
-  // the `core` subset. Wider screens keep the lush wide layout. Particles thin out.
+  // Narrow viewports (≤1024px: phones + tablets) use the compact layout AND the
+  // clean `core` subset, so side photos never clip off the edges. Only wide
+  // desktops (>1024px) get the lush full layout. Particles thin out.
   const base = isPortrait ? PORTRAIT_LAYOUT : LAYOUT;
   const placements = useMemo(
-    () => (isPhone ? base.filter((p) => p.density === "core") : base),
-    [isPhone, base]
+    () => (isPortrait ? base.filter((p) => p.density === "core") : base),
+    [isPortrait, base]
   );
   const particleCount = reduce ? 0 : isPhone ? 8 : isPortrait ? 14 : 26;
 
@@ -329,22 +330,29 @@ export default function ScentHero({ product }: { product?: Product }) {
             animate={motionOn ? { opacity: [0.45, 0.8, 0.45], scale: [1, 1.06, 1] } : { opacity: 0.6 }}
             transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
           />
-          <motion.h1
-            initial={reduce ? false : { opacity: 0, filter: "blur(30px)", scale: 1.05 }}
-            animate={{ opacity: 1, filter: "blur(6px)", scale: 1 }}
+          {/* Brand name in the logo's own letterforms (masked wordmark),
+              keeping the same accent color + crimson glow + soft blur. */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, filter: "blur(30px) drop-shadow(0 0 60px var(--glow))", scale: 1.05 }}
+            animate={{ opacity: 0.92, filter: "blur(6px) drop-shadow(0 0 60px var(--glow))", scale: 1 }}
             transition={{ duration: 1.5, ease: EASE, delay: 0.15 }}
-            className="display select-none whitespace-nowrap text-center leading-[0.82]"
-            style={{
-              fontSize: "clamp(4rem, 17vw, 17rem)",
-              letterSpacing: "0.06em",
-              color: "var(--accent-soft)",
-              opacity: 0.9,
-              textShadow: `0 0 70px var(--glow)`,
-            }}
+            className="select-none"
+            role="img"
             aria-label={BRAND}
-          >
-            {BRAND}
-          </motion.h1>
+            style={{
+              width: "clamp(300px, 74vw, 920px)",
+              aspectRatio: "1350 / 335",
+              background: "var(--accent-soft)",
+              WebkitMaskImage: "url('/logo-wordmark-hd.png')",
+              maskImage: "url('/logo-wordmark-hd.png')",
+              WebkitMaskRepeat: "no-repeat",
+              maskRepeat: "no-repeat",
+              WebkitMaskPosition: "center",
+              maskPosition: "center",
+              WebkitMaskSize: "contain",
+              maskSize: "contain",
+            }}
+          />
         </div>
 
         {/* halo directly behind the bottle */}

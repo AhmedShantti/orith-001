@@ -301,7 +301,7 @@ export default function CataloguePage() {
             {/* Right: image */}
             <div>
               <label className={labelCls}>{d.addForm.image}</label>
-              <div className="relative aspect-[3/4] bg-gradient-to-b from-[#FBF8F2] to-[#EFE7DB] border border-obsidian/10 flex items-center justify-center mb-4 overflow-hidden">
+              <div className="relative aspect-[3/4] bg-gradient-to-b from-[#FBFBF9] to-[#ECEBE6] border border-obsidian/10 flex items-center justify-center mb-4 overflow-hidden">
                 {previewSrc ? (
                   <Image
                     src={previewSrc}

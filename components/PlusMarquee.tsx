@@ -8,10 +8,10 @@ export default function PlusMarquee() {
   const loop = [...CUES, ...CUES, ...CUES, ...CUES];
 
   return (
-    <div className="bg-noir-warm border-y border-ivory/10 py-6 plus-marquee">
+    <div className="bg-noir-warm border-y border-obsidian/10 py-6 plus-marquee">
       <div className="plus-marquee-track">
         {loop.map((c, i) => (
-          <span key={i} className="plus-marquee-item text-ivory/85">
+          <span key={i} className="plus-marquee-item text-obsidian/85">
             {c}
           </span>
         ))}

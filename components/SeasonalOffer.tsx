@@ -28,7 +28,7 @@ export default function SeasonalOffer() {
         <Reveal className="text-center mb-4">
           <p className="eyebrow text-crimson-light mb-6">{t.offers.limitedTime}</p>
           <h2
-            className="display text-ivory text-4xl sm:text-6xl lg:text-7xl leading-[0.95]"
+            className="display text-obsidian text-4xl sm:text-6xl lg:text-7xl leading-[0.95]"
             style={{ fontWeight: 700 }}
           >
             {lang === "ar" ? (
@@ -73,14 +73,14 @@ export default function SeasonalOffer() {
 
         {/* Name, price, CTA */}
         <div className="text-center mt-8 flex flex-col items-center">
-          <p className="product-name text-2xl text-ivory mb-2" lang={lang}>{name}</p>
+          <p className="product-name text-2xl text-obsidian mb-2" lang={lang}>{name}</p>
           <div className="flex items-baseline gap-3 mb-7">
             <span className="display text-2xl text-sand" style={{ fontWeight: 500 }}>
               {product.price.toLocaleString()}
-              <span className="font-body text-[11px] text-ivory/40 ms-1.5 tracking-widest">{t.details.inEgp}</span>
+              <span className="font-body text-[11px] text-obsidian/40 ms-1.5 tracking-widest">{t.details.inEgp}</span>
             </span>
             {product.originalPrice && (
-              <span className="font-body text-sm text-ivory/30 line-through">
+              <span className="font-body text-sm text-obsidian/30 line-through">
                 {product.originalPrice.toLocaleString()}
               </span>
             )}

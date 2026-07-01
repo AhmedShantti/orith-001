@@ -40,19 +40,32 @@ export default function DashboardLayout({
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-ivory" dir={dir}>
       {/* Sidebar */}
-      <aside className="lg:w-64 lg:min-h-screen bg-obsidian text-ivory flex lg:flex-col lg:fixed lg:inset-y-0 lg:start-0 z-40">
+      <aside className="lg:w-64 lg:min-h-screen bg-ivory text-obsidian flex lg:flex-col lg:fixed lg:inset-y-0 lg:start-0 z-40">
         <div className="flex lg:flex-col w-full">
           {/* Brand */}
-          <div className="flex items-center gap-3 px-6 py-7 border-b border-ivory/10 shrink-0">
-            <Emblem size={24} className="text-crimson-light" />
-            <div className="hidden sm:flex flex-col leading-none">
+          <div className="flex items-center gap-3 px-6 py-7 border-b border-obsidian/10 shrink-0">
+            <Emblem size={26} className="text-obsidian" />
+            <div className="hidden sm:flex flex-col leading-none gap-2">
               <span
-                className="display text-lg tracking-[0.28em] text-ivory"
-                style={{ fontWeight: 600 }}
-              >
-                ORITH
-              </span>
-              <span className="eyebrow text-[7px] mt-1 text-ivory/45">
+                role="img"
+                aria-label="ORITH"
+                className="text-obsidian"
+                style={{
+                  display: "inline-block",
+                  width: 80,
+                  height: 19,
+                  backgroundColor: "currentColor",
+                  WebkitMaskImage: "url('/logo-wordmark.png')",
+                  maskImage: "url('/logo-wordmark.png')",
+                  WebkitMaskRepeat: "no-repeat",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskPosition: "left center",
+                  maskPosition: "left center",
+                  WebkitMaskSize: "contain",
+                  maskSize: "contain",
+                }}
+              />
+              <span className="eyebrow text-[7px] text-obsidian/45">
                 {d.administration}
               </span>
             </div>
@@ -68,8 +81,8 @@ export default function DashboardLayout({
                   href={href}
                   className={`flex items-center gap-3 eyebrow text-[10px] px-4 py-3 whitespace-nowrap border-s-2 rounded-e-xl transition-colors ${
                     active
-                      ? "border-crimson-light text-ivory bg-ivory/[0.06]"
-                      : "border-transparent text-ivory/50 hover:text-ivory hover:bg-ivory/[0.03]"
+                      ? "border-crimson-light text-obsidian bg-obsidian/[0.06]"
+                      : "border-transparent text-obsidian/50 hover:text-obsidian hover:bg-obsidian/[0.03]"
                   }`}
                 >
                   <Icon size={16} className="shrink-0" />
@@ -80,21 +93,21 @@ export default function DashboardLayout({
           </nav>
 
           {/* Footer: language toggle + note */}
-          <div className="px-3 lg:px-6 py-4 lg:py-6 lg:border-t border-ivory/10 flex items-center lg:block">
+          <div className="px-3 lg:px-6 py-4 lg:py-6 lg:border-t border-obsidian/10 flex items-center lg:block">
             <button
               onClick={() => setLang(lang === "en" ? "ar" : "en")}
-              className="flex items-center gap-2 eyebrow text-[10px] text-ivory/60 hover:text-ivory border border-ivory/20 hover:border-ivory/40 rounded-full px-3 py-2 transition-colors w-full justify-center lg:mb-3"
+              className="flex items-center gap-2 eyebrow text-[10px] text-obsidian/60 hover:text-obsidian border border-obsidian/20 hover:border-obsidian/40 rounded-full px-3 py-2 transition-colors w-full justify-center lg:mb-3"
             >
               <GlobeIcon size={14} className="shrink-0" />
               <span>{lang === "en" ? "العربية" : "English"}</span>
             </button>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 eyebrow text-[10px] text-ivory/60 hover:text-ivory border border-ivory/20 hover:border-ivory/40 rounded-full px-3 py-2 transition-colors w-full justify-center lg:mb-5"
+              className="flex items-center gap-2 eyebrow text-[10px] text-obsidian/60 hover:text-obsidian border border-obsidian/20 hover:border-obsidian/40 rounded-full px-3 py-2 transition-colors w-full justify-center lg:mb-5"
             >
               <span>{lang === "en" ? "Sign Out" : "تسجيل الخروج"}</span>
             </button>
-            <p className="hidden lg:block eyebrow text-[8px] text-ivory/35 leading-relaxed">
+            <p className="hidden lg:block eyebrow text-[8px] text-obsidian/35 leading-relaxed">
               ORITH
               <br />
               {d.staffOnly}
