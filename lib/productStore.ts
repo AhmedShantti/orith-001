@@ -1,7 +1,14 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { products as staticProducts } from "@/data/products";
+import { productNotes } from "@/data/productNotes";
 import type { Product } from "@/types";
+
+// Attach fragrance-note ingredient photos (keyed by product id) when present.
+function withNotes(p: Product): Product {
+  const noteImages = productNotes[p.id];
+  return noteImages ? { ...p, noteImages } : p;
+}
 
 // Admin-created products live in a JSON file so they survive restarts and are
 // shared by both the dashboard and the public storefront. The static catalogue
@@ -24,7 +31,7 @@ async function writeCustomProducts(products: Product[]): Promise<void> {
 // Full catalogue = static base + admin additions (newest custom first).
 export async function getAllProducts(): Promise<Product[]> {
   const custom = await readCustomProducts();
-  return [...custom, ...staticProducts];
+  return [...custom, ...staticProducts].map(withNotes);
 }
 
 export async function addProduct(

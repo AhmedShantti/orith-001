@@ -6,42 +6,25 @@ import { useCart } from "@/context/CartContext";
 import CartItem from "@/components/CartItem";
 import Emblem from "@/components/Emblem";
 
-const WHATSAPP_NUMBER = "201000000000";
-
 export default function CartPage() {
-  const { t, lang } = useLang();
-  const { items, totalPrice, clearCart } = useCart();
-
-  const buildWhatsAppMessage = () => {
-    let msg = t.cart.orderMessage;
-    items.forEach((item) => {
-      const name = lang === "ar" ? item.product.nameAr : item.product.nameEn;
-      msg += `• ${name} (${item.selectedSize}) x${item.quantity} = ${(item.product.price * item.quantity).toLocaleString()} ${t.details.inEgp}\n`;
-    });
-    msg += `\n${t.cart.total}: ${totalPrice.toLocaleString()} ${t.details.inEgp}`;
-    return encodeURIComponent(msg);
-  };
-
-  const handleWhatsAppOrder = () => {
-    const message = buildWhatsAppMessage();
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
-  };
+  const { t, lang, dir } = useLang();
+  const { items, totalPrice } = useCart();
 
   if (items.length === 0) {
     return (
-      <div className="page-transition pt-32 pb-24 min-h-screen bg-ivory flex items-center justify-center">
+      <div className="page-transition pt-32 pb-24 min-h-screen bg-noir flex items-center justify-center">
         <div className="text-center max-w-sm mx-auto px-4">
           <div className="flex justify-center mb-8">
-            <Emblem size={48} className="text-obsidian/20" />
+            <Emblem size={48} className="text-ivory/20" />
           </div>
 
-          <h1 className="display text-4xl sm:text-5xl text-obsidian mb-5" style={{ fontWeight: 500 }}>
+          <h1 className="display text-4xl sm:text-5xl text-ivory mb-5" style={{ fontWeight: 500 }}>
             {t.cart.empty}
           </h1>
-          <p className="accent-serif text-obsidian/55 text-lg leading-relaxed mb-10">
+          <p className="accent-serif text-ivory/55 text-lg leading-relaxed mb-10">
             {t.cart.emptyDesc}
           </p>
-          <Link href="/products" className="btn-crimson">
+          <Link href="/products" className="btn-pill">
             {t.cart.shopNow}
           </Link>
         </div>
@@ -50,12 +33,12 @@ export default function CartPage() {
   }
 
   return (
-    <div className="page-transition pt-24 pb-24 min-h-screen bg-ivory">
+    <div className="page-transition pt-24 pb-24 min-h-screen bg-noir" dir={dir}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-12 mt-4 border-b border-obsidian/12 pb-8">
-          <p className="eyebrow text-crimson mb-4">Your Order</p>
-          <h1 className="display text-5xl sm:text-6xl text-obsidian" style={{ fontWeight: 600 }}>
+        <div className="mb-12 mt-4 border-b border-ivory/12 pb-8">
+          <p className="eyebrow text-crimson-light mb-4">{t.cart.yourOrder}</p>
+          <h1 className="display text-5xl sm:text-6xl text-ivory" style={{ fontWeight: 700 }}>
             {t.cart.title}
           </h1>
         </div>
@@ -73,9 +56,9 @@ export default function CartPage() {
 
           {/* Summary */}
           <div className="lg:col-span-1">
-            <div className="bg-[#FBF8F2] border border-obsidian/12 p-8 sticky top-28">
-              <h3 className="display text-2xl text-obsidian mb-6" style={{ fontWeight: 500 }}>
-                Order Summary
+            <div className="bg-[#15100F] border border-ivory/12 rounded-2xl p-8 sticky top-28">
+              <h3 className="display text-2xl text-ivory mb-6" style={{ fontWeight: 500 }}>
+                {t.cart.orderSummary}
               </h3>
 
               {/* Item list */}
@@ -88,10 +71,10 @@ export default function CartPage() {
                       key={`${item.product.id}-${item.selectedSize}`}
                       className="flex justify-between items-center"
                     >
-                      <span className="text-xs font-body text-obsidian/60 flex-1 truncate">
+                      <span className="text-xs font-body text-ivory/60 flex-1 truncate">
                         {name} ({item.selectedSize}) x{item.quantity}
                       </span>
-                      <span className="text-xs font-body text-obsidian/80 ms-2">
+                      <span className="text-xs font-body text-ivory/80 ms-2">
                         {(item.product.price * item.quantity).toLocaleString()}
                       </span>
                     </div>
@@ -100,45 +83,42 @@ export default function CartPage() {
               </div>
 
               {/* Divider */}
-              <div className="w-full h-px bg-gold/20 mb-6" />
+              <div className="w-full h-px bg-ivory/15 mb-6" />
 
               {/* Subtotal */}
               <div className="flex justify-between items-center mb-3">
-                <span className="text-sm font-body text-obsidian/50 tracking-wider">
+                <span className="text-sm font-body text-ivory/50 tracking-wider">
                   {t.cart.subtotal}
                 </span>
-                <span className="font-body text-sm text-obsidian">
+                <span className="font-body text-sm text-ivory">
                   {totalPrice.toLocaleString()} {t.details.inEgp}
                 </span>
               </div>
 
               {/* Total */}
               <div className="flex justify-between items-center mb-8">
-                <span className="font-body font-medium text-obsidian tracking-wider text-sm uppercase">
+                <span className="font-body font-medium text-ivory tracking-wider text-sm uppercase">
                   {t.cart.total}
                 </span>
                 <span
-                  className="font-display text-3xl font-light text-obsidian"
+                  className="font-display text-3xl font-light text-sand"
                   style={{ fontFamily: "var(--font-cinzel)" }}
                 >
                   {totalPrice.toLocaleString()}
-                  <span className="text-sm font-body text-obsidian/50 ms-1">
+                  <span className="text-sm font-body text-ivory/50 ms-1">
                     {t.details.inEgp}
                   </span>
                 </span>
               </div>
 
-              {/* WhatsApp order button */}
-              <button onClick={handleWhatsAppOrder} className="btn-crimson w-full">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
-                </svg>
-                {t.cart.orderWhatsApp}
-              </button>
+              {/* Checkout button */}
+              <Link href="/checkout" className="btn-pill w-full flex justify-center text-center">
+                {t.cart.proceedCheckout}
+              </Link>
 
               {/* Continue shopping */}
-              <Link href="/products" className="btn-ghost text-obsidian w-full mt-3">
-                ← Continue Shopping
+              <Link href="/products" className="btn-pill-ghost w-full mt-3 flex justify-center text-center">
+                {t.cart.continueShopping}
               </Link>
             </div>
           </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Product } from "@/types";
 import { useLang } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
+import { categories } from "@/data/products";
 
 interface ProductCardProps {
   product: Product;
@@ -18,6 +19,12 @@ export default function ProductCard({ product, delay = 0 }: ProductCardProps) {
   const [added, setAdded] = useState(false);
 
   const name = lang === "ar" ? product.nameAr : product.nameEn;
+  const categoryEntry = categories.find((c) => c.id === product.category);
+  const categoryLabel = categoryEntry
+    ? lang === "ar"
+      ? categoryEntry.labelAr
+      : categoryEntry.labelEn
+    : product.category;
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -63,7 +70,7 @@ export default function ProductCard({ product, delay = 0 }: ProductCardProps) {
 
       {/* Content */}
       <div className="flex flex-col flex-1 px-5 pt-5 pb-5">
-        <p className="eyebrow text-crimson text-[9px] mb-2">{product.category}</p>
+        <p className="eyebrow text-crimson text-[9px] mb-2">{categoryLabel}</p>
         <Link href={`/products/${product.id}`}>
           <h3 className="product-name text-2xl text-obsidian leading-tight hover:text-crimson transition-colors">
             {name}

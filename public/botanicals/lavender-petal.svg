@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 56" fill="none" aria-hidden="true">
+  <defs>
+    <radialGradient id="lpPetal" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#E6D8F2"/>
+      <stop offset=".55" stop-color="#B49BDE"/>
+      <stop offset="1" stop-color="#7E5FB8"/>
+    </radialGradient>
+  </defs>
+  <path d="M20 2 C31 12 35 30 20 54 C5 30 9 12 20 2 Z" fill="url(#lpPetal)"/>
+  <path d="M20 6 C20 22 20 38 20 50" stroke="#6B4FA0" stroke-width="1" stroke-linecap="round" opacity="0.35"/>
+</svg>

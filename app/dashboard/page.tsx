@@ -45,11 +45,19 @@ interface OrdersResponse {
 const fmt = (n: number) => n.toLocaleString();
 
 const statusStyle: Record<string, string> = {
-  pending: "text-amber-700 border-amber-700/30",
-  paid: "text-emerald-700 border-emerald-700/30",
-  shipped: "text-sky-700 border-sky-700/30",
-  delivered: "text-crimson border-crimson/30",
-  cancelled: "text-obsidian/40 border-obsidian/20",
+  pending: "text-amber-700 border-amber-600/40 bg-amber-500/10",
+  paid: "text-emerald-700 border-emerald-600/40 bg-emerald-500/10",
+  shipped: "text-sky-700 border-sky-600/40 bg-sky-500/10",
+  delivered: "text-crimson border-crimson/40 bg-crimson/10",
+  cancelled: "text-obsidian/45 border-obsidian/25 bg-obsidian/5",
+};
+
+const statusDot: Record<string, string> = {
+  pending: "bg-amber-600",
+  paid: "bg-emerald-600",
+  shipped: "bg-sky-600",
+  delivered: "bg-crimson",
+  cancelled: "bg-obsidian/40",
 };
 
 export default function OverviewPage() {
@@ -133,16 +141,16 @@ export default function OverviewPage() {
         </div>
         <Link
           href="/dashboard/orders"
-          className="btn-crimson text-[10px] self-start md:self-auto"
+          className="btn-crimson text-[10px] rounded-full hover:shadow-luxury transition-shadow self-start md:self-auto"
         >
           {d.overview.newOrder}
         </Link>
       </div>
 
       {/* KPI grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-obsidian/10 border border-obsidian/10 mb-14">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-obsidian/10 border border-obsidian/10 rounded-2xl overflow-hidden shadow-card mb-14">
         {kpis.map((k) => (
-          <div key={k.label} className="bg-ivory p-6 lg:p-7 flex flex-col gap-3">
+          <div key={k.label} className="bg-ivory p-6 lg:p-7 flex flex-col gap-3 hover:bg-crimson/[0.02] transition-colors">
             <div className="flex items-center justify-between text-obsidian/40">
               <p className="eyebrow text-[9px]">{k.label}</p>
               <k.Icon size={16} className="text-crimson/60 shrink-0" />
@@ -163,7 +171,7 @@ export default function OverviewPage() {
       </div>
 
       {/* Category + highlights */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-obsidian/10 border border-obsidian/10 mb-14">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-obsidian/10 border border-obsidian/10 rounded-2xl overflow-hidden shadow-card mb-14">
         <div className="bg-ivory p-8 lg:col-span-2">
           <p className="eyebrow text-[9px] text-obsidian/40 mb-8">
             {d.overview.collectionByCategory}
@@ -234,7 +242,7 @@ export default function OverviewPage() {
       </div>
 
       {orders.orders.length === 0 ? (
-        <div className="border border-obsidian/10 text-center py-16 flex flex-col items-center gap-4">
+        <div className="border border-obsidian/10 rounded-2xl text-center py-16 flex flex-col items-center gap-4">
           <Emblem size={32} className="text-obsidian/20" />
           <p className="display text-xl text-obsidian/40">{d.overview.noOrders}</p>
           <Link
@@ -245,7 +253,7 @@ export default function OverviewPage() {
           </Link>
         </div>
       ) : (
-        <div className="border border-obsidian/10 overflow-x-auto">
+        <div className="border border-obsidian/10 rounded-2xl overflow-hidden shadow-card overflow-x-auto">
           <table className="w-full min-w-[620px]">
             <thead>
               <tr className="bg-obsidian/[0.03] border-b border-obsidian/10">
@@ -275,10 +283,15 @@ export default function OverviewPage() {
                   </td>
                   <td className="px-6 py-4">
                     <span
-                      className={`inline-block eyebrow text-[8px] px-2 py-1 border ${
-                        statusStyle[o.status] ?? "text-obsidian/50 border-obsidian/20"
+                      className={`inline-flex items-center gap-1.5 eyebrow text-[8px] px-2.5 py-1 border rounded-full ${
+                        statusStyle[o.status] ?? "text-obsidian/50 border-obsidian/20 bg-obsidian/5"
                       }`}
                     >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                          statusDot[o.status] ?? "bg-obsidian/40"
+                        }`}
+                      />
                       {d.status[o.status as keyof typeof d.status] ?? o.status}
                     </span>
                   </td>

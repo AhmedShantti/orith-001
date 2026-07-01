@@ -34,6 +34,11 @@ interface Translations {
     noResults: string;
     size: string;
     selectSize: string;
+    collectionTag: string;
+    loading: string;
+    fragrance: string;
+    fragrances: string;
+    clearFilters: string;
   };
   offers: {
     title: string;
@@ -60,6 +65,10 @@ interface Translations {
     qty: string;
     orderWhatsApp: string;
     orderMessage: string;
+    yourOrder: string;
+    orderSummary: string;
+    proceedCheckout: string;
+    continueShopping: string;
   };
   contact: {
     title: string;
@@ -92,6 +101,12 @@ interface Translations {
     fragrance: string;
     back: string;
     inEgp: string;
+    ingredients: string;
+    loading: string;
+    notFound: string;
+    backCollection: string;
+    added: string;
+    youMayLike: string;
   };
 }
 
@@ -121,6 +136,11 @@ const translations: Record<Language, Translations> = {
       noResults: "No fragrances found.",
       size: "Size",
       selectSize: "Select Size",
+      collectionTag: "Maison de Parfum · Collection",
+      loading: "Loading…",
+      fragrance: "Fragrance",
+      fragrances: "Fragrances",
+      clearFilters: "Clear filters",
     },
     offers: {
       title: "Exclusive Offers",
@@ -147,6 +167,10 @@ const translations: Record<Language, Translations> = {
       qty: "Qty",
       orderWhatsApp: "Order via WhatsApp",
       orderMessage: "Hello! I'd like to order the following:\n",
+      yourOrder: "Your Order",
+      orderSummary: "Order Summary",
+      proceedCheckout: "Proceed to Checkout",
+      continueShopping: "Continue Shopping",
     },
     contact: {
       title: "Get In Touch",
@@ -160,8 +184,8 @@ const translations: Record<Language, Translations> = {
       address: "Address",
       addressValue: "Cairo, Egypt",
       followUs: "Follow Us",
-      hours: "Working Hours",
-      hoursValue: "Sat – Thu: 10am – 10pm",
+      hours: "Availability",
+      hoursValue: "Available 24/7",
     },
     footer: {
       rights: "All rights reserved.",
@@ -179,6 +203,12 @@ const translations: Record<Language, Translations> = {
       fragrance: "Fragrance Notes",
       back: "Back",
       inEgp: "EGP",
+      ingredients: "Ingredients",
+      loading: "Loading…",
+      notFound: "Product not found",
+      backCollection: "Back to Collection",
+      added: "Added to Cart",
+      youMayLike: "You May Also Like",
     },
   },
   ar: {
@@ -206,6 +236,11 @@ const translations: Record<Language, Translations> = {
       noResults: "لم يتم العثور على عطور.",
       size: "الحجم",
       selectSize: "اختر الحجم",
+      collectionTag: "بيت العطور · المجموعة",
+      loading: "جارٍ التحميل…",
+      fragrance: "عطر",
+      fragrances: "عطر",
+      clearFilters: "مسح عوامل التصفية",
     },
     offers: {
       title: "عروض حصرية",
@@ -232,6 +267,10 @@ const translations: Record<Language, Translations> = {
       qty: "الكمية",
       orderWhatsApp: "اطلب عبر واتساب",
       orderMessage: "مرحباً! أريد طلب التالي:\n",
+      yourOrder: "طلبك",
+      orderSummary: "ملخص الطلب",
+      proceedCheckout: "إتمام الشراء",
+      continueShopping: "متابعة التسوق",
     },
     contact: {
       title: "تواصل معنا",
@@ -245,8 +284,8 @@ const translations: Record<Language, Translations> = {
       address: "العنوان",
       addressValue: "القاهرة، مصر",
       followUs: "تابعنا",
-      hours: "ساعات العمل",
-      hoursValue: "السبت – الخميس: ١٠ص – ١٠م",
+      hours: "التوفر",
+      hoursValue: "متاح ٢٤/٧",
     },
     footer: {
       rights: "جميع الحقوق محفوظة.",
@@ -264,6 +303,12 @@ const translations: Record<Language, Translations> = {
       fragrance: "نوتات العطر",
       back: "رجوع",
       inEgp: "جنيه",
+      ingredients: "المكونات",
+      loading: "جارٍ التحميل…",
+      notFound: "المنتج غير موجود",
+      backCollection: "العودة إلى المجموعة",
+      added: "تمت الإضافة إلى السلة",
+      youMayLike: "قد يعجبك أيضاً",
     },
   },
 };

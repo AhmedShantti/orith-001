@@ -58,6 +58,7 @@ export const products: Product[] = [
     image: "/products/bottle-4.png",
     sizes: ["100ml"],
     category: "floral",
+    scent: "lavender",
   },
   {
     id: "5",
@@ -113,6 +114,7 @@ export const products: Product[] = [
     image: "/products/bottle-15.png",
     sizes: ["100ml"],
     category: "woody",
+    scent: "wood",
   },
   {
     id: "9",
@@ -380,9 +382,10 @@ export const products: Product[] = [
     descriptionAr:
       "عطر أنثوي/يونيسكس دافئ وحسي بطابع أحمر زهري/حلو، مناسب للمساء.",
     price: 1540,
-    image: "/products/bottle-27.png",
+    image: "/products/lamour-rouge.png",
     sizes: ["100ml"],
     category: "floral",
+    scent: "rouge",
   },
   {
     id: "29",

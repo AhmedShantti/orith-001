@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 260" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="wtLeaf" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#7A3E1E"/>
+      <stop offset=".5" stop-color="#A86A2C"/>
+      <stop offset="1" stop-color="#D6A85E"/>
+    </linearGradient>
+    <linearGradient id="wtStem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7A5230"/>
+      <stop offset="1" stop-color="#4A301B"/>
+    </linearGradient>
+    <g id="wtl">
+      <path d="M0 0 C17 -13 17 -48 0 -68 C-17 -48 -17 -13 0 0 Z"/>
+      <path d="M0 -5 L0 -62" stroke="#5A3A20" stroke-width="1.2" opacity="0.4" fill="none"/>
+    </g>
+  </defs>
+  <path d="M75 260 C73 214 78 180 75 96" stroke="url(#wtStem)" stroke-width="3.2" stroke-linecap="round"/>
+  <use href="#wtl" fill="url(#wtLeaf)" transform="translate(75,212) rotate(50) scale(1.05)"/>
+  <use href="#wtl" fill="url(#wtLeaf)" transform="translate(75,178) rotate(-46) scale(0.98)"/>
+  <use href="#wtl" fill="url(#wtLeaf)" transform="translate(75,144) rotate(42) scale(0.9)"/>
+  <use href="#wtl" fill="url(#wtLeaf)" transform="translate(75,112) rotate(-36) scale(0.8)"/>
+  <use href="#wtl" fill="url(#wtLeaf)" transform="translate(75,96) rotate(6) scale(0.74)"/>
+</svg>
